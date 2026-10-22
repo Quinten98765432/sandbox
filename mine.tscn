@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cu2taasvicq6a"]
+
+[ext_resource type="Script" uid="uid://b5jxxibujsans" path="res://mine.gd" id="1_iuis7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i6hay"]
+albedo_color = Color(0.5882353, 0.5882353, 0.5882353, 1)
+metallic = 0.5
+roughness = 0.3
+
+[sub_resource type="SphereMesh" id="SphereMesh_i213m"]
+material = SubResource("StandardMaterial3D_i6hay")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_iuis7"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_i6hay"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_i213m"]
+radius = 10.0
+
+[node name="Mine" type="StaticBody3D" unique_id=2064478420]
+script = ExtResource("1_iuis7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=233437860]
+mesh = SubResource("SphereMesh_i213m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=610074269]
+shape = SubResource("SphereShape3D_iuis7")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1106195306]
+
+[node name="Hitbox" type="Area3D" parent="." unique_id=633792739]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=1466016521]
+shape = SubResource("SphereShape3D_i6hay")
+
+[node name="Proximity" type="Area3D" parent="." unique_id=1555257984]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Proximity" unique_id=915586196]
+shape = SubResource("SphereShape3D_i213m")
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_entered" from="Proximity" to="." method="_on_proximity_body_entered"]

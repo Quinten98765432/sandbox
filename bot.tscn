@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bcar31411d8uf"]
+
+[ext_resource type="Script" uid="uid://cmic8cc785h07" path="res://bot.gd" id="1_mo174"]
+[ext_resource type="PackedScene" uid="uid://jpqpvbgwm1mf" path="res://Assets/Characters/Robot.glb" id="2_mo174"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_iuis7"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_i6hay"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_i213m"]
+radius = 10.0
+
+[node name="Bot" type="StaticBody3D" unique_id=2064478420]
+script = ExtResource("1_mo174")
+
+[node name="Robot" parent="." unique_id=1599660991 instance=ExtResource("2_mo174")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Character" parent="Robot" index="0" unique_id=1319141338]
+transform = Transform3D(-5.9010374e-09, 0, 0.135, 0, 0.135, 0, -0.135, 0, -5.9010374e-09, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=610074269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("SphereShape3D_iuis7")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1106195306]
+
+[node name="Hitbox" type="Area3D" parent="." unique_id=633792739]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=1466016521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("SphereShape3D_i6hay")
+
+[node name="Proximity" type="Area3D" parent="." unique_id=1555257984]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Proximity" unique_id=915586196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("SphereShape3D_i213m")
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_entered" from="Proximity" to="." method="_on_proximity_body_entered"]
+
+[editable path="Robot"]

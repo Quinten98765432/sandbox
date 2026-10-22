@@ -15,7 +15,11 @@ var burning = false
 @onready var player_mesh: Node3D = $PlayerMesh
 @onready var animation_player: AnimationPlayer = $PlayerMesh/YBot/AnimationPlayer
 @onready var health_label: Label = $"../CanvasLayer/HealthLabel"
+@onready var spawn_point: Node3D = $Spawn_Point
+@onready var camera_3d: Camera3D = $CameraPivot/SpringArm3D/Camera3D
+@onready var ray_cast_3d: RayCast3D = $CameraPivot/SpringArm3D/Camera3D/RayCast3D
 
+var bullet_scene = preload("res://bullet.tscn")
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -26,6 +30,14 @@ func _input(event: InputEvent) -> void:
 		spring_arm_3d.rotation.x = clamp(spring_arm_3d.rotation.x - event.relative.y * MOUSE_SENSITIVITY, -0.7, 0.7)
 	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		var bullet = bullet_scene.instantiate()
+		bullet.global_position = spawn_point.global_position
+		bullet.direction = -camera_3d.global_basis.z
+		if ray_cast_3d.is_colliding():
+			bullet.direction = spawn_point.global_position.direction_to(ray_cast_3d.get_collision_point())
+		bullet.player = self
+		get_tree().current_scene.add_child(bullet)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -71,5 +83,5 @@ func _physics_process(delta: float) -> void:
 			body.apply_central_impulse(push_direction)
 
 
-func _on_area_3d_body_entered(body: Node3D) -> void:
+func _on_area_3d_body_entered(_body: Node3D) -> void:
 	pass # Replace with function body.

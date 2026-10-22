@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dnvj6w3ftshk6"]
+
+[ext_resource type="Texture2D" uid="uid://ck6cc8w6gibd4" path="res://Assets/Vehicle/AudiS4_body_Headlights.png" id="1_fvyhp"]
+[ext_resource type="Texture2D" uid="uid://btucq8b3esx6h" path="res://Assets/Vehicle/AudiS4_body_HeadlightNormals.png" id="2_gm0f2"]
+
+[resource]
+resource_name = "lights"
+cull_mode = 2
+albedo_texture = ExtResource("1_fvyhp")
+metallic = 0.815241
+roughness = 0.236191
+normal_enabled = true
+normal_texture = ExtResource("2_gm0f2")

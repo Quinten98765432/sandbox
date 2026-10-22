@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c2uhfnbri8q35"]
+
+[resource]
+resource_name = "plastic"
+cull_mode = 2
+albedo_color = Color(0.19469012, 0.19469012, 0.19469012, 1)
+metallic = 0.510478
+roughness = 0.284953

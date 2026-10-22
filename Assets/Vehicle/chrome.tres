@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c4wvmp4x7lgae"]
+
+[resource]
+resource_name = "chrome"
+cull_mode = 2
+albedo_color = Color(0.6501049, 0.6501049, 0.6501049, 1)
+metallic = 0.833526
+roughness = 0.169143

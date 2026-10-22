@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bq54weqbplaxf"]
+
+[resource]
+resource_name = "glass_surr"
+cull_mode = 2
+albedo_color = Color(0, 0, 0, 1)
+metallic = 0.608002
+roughness = 0.102096

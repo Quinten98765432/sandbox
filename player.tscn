@@ -21,11 +21,15 @@ shape = SubResource("CapsuleShape3D_hqtel")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2497091, 0)
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=847938604]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.8, 0.3)
+metadata/_edit_group_ = true
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=899147786]
 transform = Transform3D(1, 0, 0, 0, 0.95292646, 0.30320165, 0, -0.30320165, 0.95292646, -0.05453843, 0.5408282, 1.1678149)
 fov = 76.66429
+
+[node name="RayCast3D" type="RayCast3D" parent="CameraPivot/SpringArm3D/Camera3D" unique_id=301991974]
+target_position = Vector3(0, 0, -1000)
 
 [node name="PlayerMesh" type="Node3D" parent="." unique_id=244519413]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2497091, 0)
@@ -145,5 +149,8 @@ bones/63/rotation = Quaternion(0.22770873, 0.0321196, 0.015257895, 0.9730798)
 
 [node name="AnimationPlayer" parent="PlayerMesh/YBot" index="1" unique_id=1856225836]
 playback_default_blend_time = 0.3
+
+[node name="Spawn_Point" type="Node3D" parent="." unique_id=816595310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, -0.1)
 
 [editable path="PlayerMesh/YBot"]

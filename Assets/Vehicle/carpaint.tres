@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://xi1wv81w6dpj"]
+
+[resource]
+resource_name = "carpaint"
+cull_mode = 2
+albedo_color = Color(0, 0, 0.47058824, 1)
+metallic = 0.55924
+roughness = 0.041143

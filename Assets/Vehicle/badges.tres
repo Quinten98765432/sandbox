@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dygb2hhr0w0pq"]
+
+[ext_resource type="Texture2D" uid="uid://ct3j1itsri7vc" path="res://Assets/Vehicle/AudiS4_body_Badges.png" id="1_00iyo"]
+[ext_resource type="Texture2D" uid="uid://xojs878a3b86" path="res://Assets/Vehicle/AudiS4_body_BadgeNormals.png" id="2_t53wa"]
+
+[resource]
+resource_name = "badges"
+transparency = 4
+cull_mode = 2
+albedo_texture = ExtResource("1_00iyo")
+metallic = 0.632383
+roughness = 0.284953
+normal_enabled = true
+normal_texture = ExtResource("2_t53wa")

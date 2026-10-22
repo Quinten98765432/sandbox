@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cho034fsbltth"]
+
+[resource]
+resource_name = "orange_glass"
+transparency = 4
+cull_mode = 2
+albedo_color = Color(0.735357, 0.42866325, 0, 0.79086)
+metallic = 0.278858
+roughness = 0.0777145

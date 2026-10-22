@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dj4gshkn13760"]
+
+[ext_resource type="Texture2D" uid="uid://ciqf2isdj8m07" path="res://Assets/Vehicle/AudiS4_body_BrakeDiscs.png" id="1_ced17"]
+[ext_resource type="Texture2D" uid="uid://dv8tlorhe4da2" path="res://Assets/Vehicle/AudiS4_body_BrakeDiscRoughness.png" id="2_kgrpu"]
+[ext_resource type="Texture2D" uid="uid://bvt3aqk53m66a" path="res://Assets/Vehicle/AudiS4_body_BrakeDiscNormals.png" id="3_cmspr"]
+
+[resource]
+resource_name = "disk"
+cull_mode = 2
+albedo_texture = ExtResource("1_ced17")
+metallic = 1.0
+metallic_texture = ExtResource("2_kgrpu")
+metallic_texture_channel = 2
+roughness = 0.266667
+roughness_texture = ExtResource("2_kgrpu")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_cmspr")

@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cvl3jdrj3xkxk"]
+
+[ext_resource type="Texture2D" uid="uid://jfaepahaenpq" path="res://Assets/Vehicle/AudiS4_body_Interior.png" id="1_qsbyg"]
+[ext_resource type="Texture2D" uid="uid://bh5nt50m16g3x" path="res://Assets/Vehicle/AudiS4_body_InteriorRoughness.png" id="2_qan6i"]
+[ext_resource type="Texture2D" uid="uid://lt1hquwhlyhm" path="res://Assets/Vehicle/AudiS4_body_InteriorNormals.png" id="3_tf78v"]
+
+[resource]
+resource_name = "internal"
+cull_mode = 2
+albedo_texture = ExtResource("1_qsbyg")
+metallic = 1.0
+metallic_texture = ExtResource("2_qan6i")
+metallic_texture_channel = 2
+roughness = 0.626288
+roughness_texture = ExtResource("2_qan6i")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_tf78v")

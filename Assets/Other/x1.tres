@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ckav1btrgd2lo"]
+
+[resource]
+resource_name = "x1"
+cull_mode = 2
+albedo_color = Color(0, 0.5764706, 0, 1)
+metallic = 0.75
+roughness = 0.0
+emission = Color(0, 0.43137255, 0, 1)

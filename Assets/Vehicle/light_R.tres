@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bsg1oy4r8ep24"]
+
+[ext_resource type="Texture2D" uid="uid://bds8r7mik5wij" path="res://Assets/Vehicle/AudiS4_body_Brakelights.png" id="1_0vekc"]
+[ext_resource type="Texture2D" uid="uid://5wr1ma2ldd1e" path="res://Assets/Vehicle/AudiS4_body_BrakelightNormals.png" id="2_7mbbw"]
+
+[resource]
+resource_name = "light_R"
+cull_mode = 2
+albedo_texture = ExtResource("1_0vekc")
+metallic = 0.766479
+roughness = 0.217905
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 0.0
+normal_enabled = true
+normal_texture = ExtResource("2_7mbbw")
