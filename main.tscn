@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bb11ovs3rq8is"]
 
 [ext_resource type="Texture2D" uid="uid://c7vmd5wn6swq6" path="res://Assets/Other/Grass_Texture.jpg" id="1_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://banafgnh2f27s" path="res://Assets/Vehicle/speedometer.png" id="1_074og"]
+[ext_resource type="Texture2D" uid="uid://vf3e7sqy1tv6" path="res://Assets/Vehicle/speedometer-needle.png" id="2_cegan"]
 [ext_resource type="Texture2D" uid="uid://x0x86ku0gobi" path="res://Assets/Other/Grass_Normals.png" id="2_h2yge"]
 [ext_resource type="Texture2D" uid="uid://bmmlqq6ormed7" path="res://Assets/Other/Wood_Texture.jpg" id="3_h2yge"]
 [ext_resource type="Script" uid="uid://qwf2rl4d6rq4" path="res://coin.gd" id="5_7mycd"]
@@ -46,6 +48,10 @@ font_color = Color(0, 0.23529412, 1, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_efxa6"]
 font_color = Color(1, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2cqfq"]
+font_size = 32
+font_color = Color(0, 1, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4c57u"]
 albedo_color = Color(1, 0.45882353, 0, 1)
@@ -166,6 +172,28 @@ grow_vertical = 2
 text = "+"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="SpeedLabel" type="Label" parent="CanvasLayer" unique_id=170241524]
+offset_left = 24.0
+offset_top = 587.0
+offset_right = 154.0
+offset_bottom = 632.0
+text = "Speed: 0"
+label_settings = SubResource("LabelSettings_2cqfq")
+
+[node name="Speedometer" type="TextureRect" parent="CanvasLayer" unique_id=2050957563]
+offset_left = 949.0
+offset_top = 495.0
+offset_right = 1149.0
+offset_bottom = 695.0
+texture = ExtResource("1_074og")
+
+[node name="Needle" type="TextureRect" parent="CanvasLayer/Speedometer" unique_id=951202642]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+pivot_offset = Vector2(100, 100)
+texture = ExtResource("2_cegan")
 
 [node name="Lava" type="Area3D" parent="." unique_id=338443238]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.683538, 0, -10.640989)

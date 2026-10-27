@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://crc28rucsckkm"]
+
+[ext_resource type="Texture2D" uid="uid://bc8e62kjapl35" path="res://Assets/Vehicle/tracks.png" id="1_mll3j"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_phvr8"]
+transparency = 1
+albedo_texture = ExtResource("1_mll3j")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_bcvet"]
+material = SubResource("StandardMaterial3D_phvr8")
+size = Vector2(0.2, 0.2)
+
+[node name="Track" type="MeshInstance3D" unique_id=749111084]
+mesh = SubResource("PlaneMesh_bcvet")

@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://c4o58q615fx26" path="res://car.gd" id="1_7822p"]
 [ext_resource type="PackedScene" uid="uid://cfw0re06qd5rx" path="res://Assets/Vehicle/AudiS4_wheel.glb" id="2_k61xc"]
 [ext_resource type="PackedScene" uid="uid://dpyodjcgof3k7" path="res://Assets/Vehicle/AudiS4_body.glb" id="3_06lh1"]
+[ext_resource type="AudioStream" uid="uid://ia062o14w8cl" path="res://Assets/Vehicle/engine.wav" id="4_06lh1"]
+[ext_resource type="AudioStream" uid="uid://cbkyog14gutq3" path="res://Assets/Vehicle/skid.ogg" id="5_td361"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_k61xc"]
 size = Vector3(1.7, 0.6, 4.5)
@@ -63,14 +65,32 @@ metadata/_edit_group_ = true
 [node name="AudiS4_wheel" parent="VehicleWheel3D2" unique_id=1709527896 instance=ExtResource("2_k61xc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 0)
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=588492791]
-transform = Transform3D(-1, 0, 8.7422784e-08, 2.6865614e-08, 0.9516105, 0.3073068, -8.319243e-08, 0.3073068, -0.9516105, 0, 2.2173991, -3.6782093)
-current = true
-
 [node name="AudiS4_body" parent="." unique_id=55540069 instance=ExtResource("3_06lh1")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=715940877]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 shape = SubResource("BoxShape3D_k61xc")
+
+[node name="ChaseCamera" type="Camera3D" parent="." unique_id=588492791]
+transform = Transform3D(-1, 0, 8.7422784e-08, 2.6865614e-08, 0.9516105, 0.3073068, -8.319243e-08, 0.3073068, -0.9516105, 0, 2.2173991, -3.6782093)
+current = true
+
+[node name="DashCamera" type="Camera3D" parent="." unique_id=1351748310]
+transform = Transform3D(-1, 0, -8.742278e-08, 1.2015783e-08, 0.99050945, -0.13744454, 8.659308e-08, -0.13744454, -0.99050945, 0.33254194, 0.95633805, -0.033242226)
+current = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1873716379]
+stream = ExtResource("4_06lh1")
+pitch_scale = 0.2
+autoplay = true
+
+[node name="LeftRay" type="RayCast3D" parent="." unique_id=1774264733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.795, 0.185, -1.324)
+
+[node name="RightRay" type="RayCast3D" parent="." unique_id=2079629198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.795, 0.185, -1.324)
+
+[node name="SkidSound" type="AudioStreamPlayer" parent="." unique_id=894111114]
+stream = ExtResource("5_td361")
 
 [editable path="AudiS4_body"]
