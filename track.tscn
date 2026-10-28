@@ -8,7 +8,7 @@ albedo_texture = ExtResource("1_mll3j")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_bcvet"]
 material = SubResource("StandardMaterial3D_phvr8")
-size = Vector2(0.2, 0.2)
+size = Vector2(0.2, 1)
 
 [node name="Track" type="MeshInstance3D" unique_id=749111084]
 mesh = SubResource("PlaneMesh_bcvet")

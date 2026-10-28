@@ -9,8 +9,19 @@ extends VehicleBody3D
 @onready var left_ray: RayCast3D = $LeftRay
 @onready var right_ray: RayCast3D = $RightRay
 @onready var skid_sound: AudioStreamPlayer = $SkidSound
+@onready var health_label: Label = $"../CanvasLayer/HealthLabel"
+
 
 var track_scene = preload("res://track.tscn")
+
+var old_left
+var old_right
+
+const BURN_DAMAGE_PER_SECOND = 50
+
+var score = 0
+var health = 100
+var burning = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -18,7 +29,12 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if burning:
+		health -= delta * BURN_DAMAGE_PER_SECOND
+		health_label.text = "Health: " + str(snapped(health, 1))
+	if health <= 0:
+		get_tree().call_deferred("change_scene_to_file", "res://main.tscn")
 	steering = Input.get_axis("move_right", "move_left") * 0.5
 	engine_force = Input.get_axis("move_back", "move_forward") * 4100
 	
@@ -27,29 +43,38 @@ func _process(_delta: float) -> void:
 	needle.rotation_degrees = clamp(-120 + speed * 240 / 150, -120, 120)
 	audio_stream_player.pitch_scale = 0.2 + speed * 0.01
 	
-	var drift = linear_velocity.normalized().dot(global_basis.x)
-	print(drift)
+	var drift = abs(linear_velocity.normalized().dot(global_basis.x))
 	
-	if drift > 0.2:
+	if drift > 0.1 and speed > 10:
 		if not skid_sound.is_playing():
 			skid_sound.play()
 		
 		if left_ray.is_colliding():
-			var track = track_scene.instantiate()
-			track.position = left_ray.get_collision_point()
-			track.position.y += 0.01
-			track.basis = Basis.looking_at(linear_velocity)
-			get_tree().current_scene.add_child(track)
+			var new_left = left_ray.get_collision_point()
+			if old_left:
+				var track = track_scene.instantiate()
+				track.position = (old_left + new_left)/2
+				track.position.y += 0.01
+				track.basis = Basis.looking_at(new_left - old_left)
+				track.scale.z = (new_left - old_left).length()
+				get_tree().current_scene.add_child(track)
+			old_left = new_left
 		
 		if right_ray.is_colliding():
-			var track = track_scene.instantiate()
-			track.position = right_ray.get_collision_point()
-			track.position.y += 0.01
-			track.basis = Basis.looking_at(linear_velocity)
-			get_tree().current_scene.add_child(track)
+			var new_right = right_ray.get_collision_point()
+			if old_right:
+				var track = track_scene.instantiate()
+				track.position = (old_right + new_right)/2
+				track.position.y += 0.01
+				track.basis = Basis.looking_at(new_right - old_right)
+				track.scale.z = (new_right - old_right).length()
+				get_tree().current_scene.add_child(track)
+			old_right = new_right
 	
 	else:
 		skid_sound.stop()
+		old_left = null
+		old_right = null
 	
 	if engine_force < 0:
 		brakelights.get_active_material(0).emission_energy_multiplier = 16
@@ -62,9 +87,9 @@ func _process(_delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed:
 		if event.keycode == KEY_ESCAPE:
-			get_tree().call_deferred("change_scene_to_file", "res://main.tscn")
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			
 		elif event.keycode == KEY_1:
-			dash_camera.current = true
-		elif event.keycode == KEY_2:
 			chase_camera.current = true
+		elif event.keycode == KEY_2:
+			dash_camera.current = true

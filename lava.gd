@@ -5,7 +5,7 @@ extends Area3D
 var fade
 
 func _on_body_entered(body:Node3D) -> void:
-	if body is CharacterBody3D:
+	if body.is_in_group("playable"):
 		body.burning = true
 		if fade:
 			fade.kill()
@@ -13,7 +13,7 @@ func _on_body_entered(body:Node3D) -> void:
 		audio_stream_player.play()
 
 func _on_body_exited(body: Node3D) -> void:
-	if body is CharacterBody3D:
+	if body.is_in_group("playable"):
 		body.burning = false
 		#audio_stream_player.stop()
 		fade = create_tween()

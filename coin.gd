@@ -14,7 +14,7 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node3D) -> void:
-	if body is CharacterBody3D: 
+	if body.is_in_group("playable"):
 		queue_free()
 		body.score += 1
 		score_label.text = "Score: " + str(body.score)

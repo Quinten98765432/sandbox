@@ -20,16 +20,16 @@ func _process(delta: float) -> void:
 
 
 func _on_hitbox_body_entered(body: Node3D) -> void:
-	if body is CharacterBody3D:
+	if body.is_in_group("playable"):
 		queue_free()
 		var explosion = explosion_scene.instantiate()
 		explosion.global_position = global_position
 		explosion.scale *= 0.5
 		get_tree().current_scene.add_child(explosion)
 		player.health -= 20
-		health_label.text = "Healh: " + str(player.health)
+		health_label.text = "Health: " + str(snapped(player.health, 1))
 
 
 func _on_proximity_body_entered(body: Node3D) -> void:
-	if body is CharacterBody3D:
+	if body.is_in_group("playable"):
 		player = body

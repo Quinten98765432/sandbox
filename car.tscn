@@ -9,7 +9,7 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_k61xc"]
 size = Vector3(1.7, 0.6, 4.5)
 
-[node name="Car" type="VehicleBody3D" unique_id=1124407389]
+[node name="Car" type="VehicleBody3D" unique_id=1124407389 groups=["playable"]]
 mass = 1660.0
 script = ExtResource("1_7822p")
 
