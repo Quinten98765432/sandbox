@@ -9,6 +9,7 @@ const BURN_DAMAGE_PER_SECOND = 50
 var score = 0
 var health = 100
 var burning = false
+var vehicle
 
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var spring_arm_3d: SpringArm3D = $CameraPivot/SpringArm3D
@@ -23,6 +24,7 @@ var bullet_scene = preload("res://bullet.tscn")
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	camera_3d.current = true
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -30,6 +32,9 @@ func _input(event: InputEvent) -> void:
 		spring_arm_3d.rotation.x = clamp(spring_arm_3d.rotation.x - event.relative.y * MOUSE_SENSITIVITY, -0.7, 0.7)
 	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if event is InputEventKey and event.pressed and event.keycode == KEY_E:
+		if vehicle:
+			vehicle.enter(self)
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var bullet = bullet_scene.instantiate()
 		bullet.global_position = spawn_point.global_position

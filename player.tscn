@@ -10,7 +10,7 @@ radius = 0.2993164
 
 [sub_resource type="BoxMesh" id="BoxMesh_i3pqv"]
 
-[node name="Player" type="CharacterBody3D" unique_id=2091134990]
+[node name="Player" type="CharacterBody3D" unique_id=2091134990 groups=["playable"]]
 script = ExtResource("1_4flbx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2067960312]

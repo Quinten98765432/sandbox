@@ -9,6 +9,9 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_k61xc"]
 size = Vector3(1.7, 0.6, 4.5)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_td361"]
+size = Vector3(3.246127, 2, 1)
+
 [node name="Car" type="VehicleBody3D" unique_id=1124407389 groups=["playable"]]
 mass = 1660.0
 script = ExtResource("1_7822p")
@@ -82,7 +85,6 @@ current = true
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1873716379]
 stream = ExtResource("4_06lh1")
 pitch_scale = 0.2
-autoplay = true
 
 [node name="LeftRay" type="RayCast3D" parent="." unique_id=1774264733]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.795, 0.185, -1.324)
@@ -92,5 +94,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.795, 0.185, -1.324)
 
 [node name="SkidSound" type="AudioStreamPlayer" parent="." unique_id=894111114]
 stream = ExtResource("5_td361")
+
+[node name="Proximity" type="Area3D" parent="." unique_id=1408922554 groups=["playable"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Proximity" unique_id=1135385140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.031030416, 0, 0.34083903)
+shape = SubResource("BoxShape3D_td361")
+
+[node name="Prompt" type="Label3D" parent="." unique_id=1478028858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.491648, 0)
+visible = false
+billboard = 1
+text = "E: ENTER"
+
+[connection signal="body_entered" from="Proximity" to="." method="_on_proximity_body_entered"]
+[connection signal="body_exited" from="Proximity" to="." method="_on_proximity_body_exited"]
 
 [editable path="AudiS4_body"]
