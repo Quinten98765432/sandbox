@@ -37,12 +37,12 @@ func _input(event: InputEvent) -> void:
 			vehicle.enter(self)
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var bullet = bullet_scene.instantiate()
+		get_tree().current_scene.add_child(bullet)
 		bullet.global_position = spawn_point.global_position
 		bullet.direction = -camera_3d.global_basis.z
 		if ray_cast_3d.is_colliding():
 			bullet.direction = spawn_point.global_position.direction_to(ray_cast_3d.get_collision_point())
 		bullet.player = self
-		get_tree().current_scene.add_child(bullet)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.

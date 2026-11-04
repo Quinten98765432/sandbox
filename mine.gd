@@ -23,9 +23,9 @@ func _on_hitbox_body_entered(body: Node3D) -> void:
 	if body.is_in_group("playable"):
 		queue_free()
 		var explosion = explosion_scene.instantiate()
+		get_tree().current_scene.add_child(explosion)
 		explosion.global_position = global_position
 		explosion.scale *= 0.5
-		get_tree().current_scene.add_child(explosion)
 		player.health -= 20
 		health_label.text = "Health: " + str(snapped(player.health, 1))
 

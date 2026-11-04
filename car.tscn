@@ -107,6 +107,9 @@ visible = false
 billboard = 1
 text = "E: ENTER"
 
+[node name="PlayerSpawnPoint" type="Node3D" parent="." unique_id=1023654897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4568882, 0, 0.50495744)
+
 [connection signal="body_entered" from="Proximity" to="." method="_on_proximity_body_entered"]
 [connection signal="body_exited" from="Proximity" to="." method="_on_proximity_body_exited"]
 

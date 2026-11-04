@@ -9,11 +9,15 @@ extends VehicleBody3D
 @onready var left_ray: RayCast3D = $LeftRay
 @onready var right_ray: RayCast3D = $RightRay
 @onready var skid_sound: AudioStreamPlayer = $SkidSound
-@onready var health_label: Label = $"../CanvasLayer/HealthLabel"
+@onready var health_label: Label = $"/root/Main/CanvasLayer/HealthLabel"
 @onready var prompt: Label3D = $Prompt
+@onready var crosshair: Label = $"/root/Main/CanvasLayer/Crosshair"
+@onready var vehicle_hud: Control = $"/root/Main/CanvasLayer/VehicleHUD"
+@onready var player_spawn_point: Node3D = $PlayerSpawnPoint
 
 
 var track_scene = preload("res://track.tscn")
+var player_scene = preload("res://player.tscn")
 
 var old_left
 var old_right
@@ -25,6 +29,7 @@ var health = 100
 var burning = false
 var controllable = false
 var hide_prompt = true
+var player_health
 
 # Called when the node enters the scene tree for the first time.
 
@@ -91,14 +96,39 @@ func _input(event: InputEvent) -> void:
 	if controllable:
 		if event is InputEventKey and event.pressed:
 			if event.keycode == KEY_ESCAPE:
-				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+				exit()
 				
 			elif event.keycode == KEY_1:
 				chase_camera.current = true
 			elif event.keycode == KEY_2:
 				dash_camera.current = true
 
-
+func enter(player):
+	linear_damp = 0
+	controllable = true
+	chase_camera.current = true
+	score = player.score
+	player.health = player_health
+	health_label.text = "Health: " + str(snapped(health, 1))
+	crosshair.hide()
+	vehicle_hud.show()
+	audio_stream_player.play()
+	player.queue_free()
+	
+func exit():
+	linear_damp = 3
+	var player = player_scene.instantiate()
+	get_tree().current_scene.add_child(player)
+	player.global_position = player_spawn_point.global_position
+	controllable = false
+	player.score = score
+	player.score = player_health
+	health_label.text = "Health: " + str(snapped(player.health, 1))
+	crosshair.show()
+	vehicle_hud.hide()
+	audio_stream_player.stop()
+	
+	
 func _on_proximity_body_entered(body: Node3D) -> void:
 	if body is CharacterBody3D and body.is_in_group("playable"):
 		prompt.show()

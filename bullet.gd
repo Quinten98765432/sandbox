@@ -19,9 +19,9 @@ func _on_body_entered(body: Node3D) -> void:
 	if body is not CharacterBody3D:
 		queue_free()
 		var explosion = explosion_scene.instantiate()
+		get_tree().current_scene.add_child(explosion)
 		explosion.global_position = global_position
 		explosion.scale *= 0.2
-		get_tree().current_scene.add_child(explosion)
 	if body.is_in_group("shootable"):
 			body.queue_free()
 			player.score += 3
