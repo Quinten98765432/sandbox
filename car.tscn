@@ -12,6 +12,48 @@ size = Vector3(1.7, 0.6, 4.5)
 [sub_resource type="BoxShape3D" id="BoxShape3D_td361"]
 size = Vector3(3.246127, 2, 1)
 
+[sub_resource type="Gradient" id="Gradient_td361"]
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 0.5882353)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_72krn"]
+gradient = SubResource("Gradient_td361")
+
+[sub_resource type="Gradient" id="Gradient_v0hk8"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_mjudg"]
+gradient = SubResource("Gradient_v0hk8")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lpol0"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 0.2
+emission_ring_radius = 0.8
+emission_ring_inner_radius = 0.6
+emission_ring_cone_angle = 90.0
+spread = 180.0
+initial_velocity_min = 1.0
+initial_velocity_max = 1.0
+gravity = Vector3(0, 3, 0)
+damping_min = 1.0
+damping_max = 1.0
+scale_min = 0.099999994
+scale_max = 0.29999998
+color_ramp = SubResource("GradientTexture1D_mjudg")
+color_initial_ramp = SubResource("GradientTexture1D_72krn")
+turbulence_enabled = true
+turbulence_noise_scale = 1.0
+collision_mode = 1
+collision_friction = 0.0
+collision_bounce = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u5era"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.50980395, 0.10980392, 0.50980395, 0.19607843)
+
+[sub_resource type="SphereMesh" id="SphereMesh_uhg3g"]
+material = SubResource("StandardMaterial3D_u5era")
+
 [node name="Car" type="VehicleBody3D" unique_id=1124407389 groups=["playable"]]
 mass = 1660.0
 script = ExtResource("1_7822p")
@@ -109,6 +151,17 @@ text = "E: ENTER"
 
 [node name="PlayerSpawnPoint" type="Node3D" parent="." unique_id=1023654897]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4568882, 0, 0.50495744)
+
+[node name="Smoke" type="GPUParticles3D" parent="." unique_id=374288236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6787057, 1.5581181)
+amount = 500
+amount_ratio = 0.0
+process_material = SubResource("ParticleProcessMaterial_lpol0")
+draw_pass_1 = SubResource("SphereMesh_uhg3g")
+
+[node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="Smoke" unique_id=1709004224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2, 0.078445435, -0.19232178, -1.8702769)
+size = Vector3(1.730133, 1.6153564, 1.8461914)
 
 [connection signal="body_entered" from="Proximity" to="." method="_on_proximity_body_entered"]
 [connection signal="body_exited" from="Proximity" to="." method="_on_proximity_body_exited"]

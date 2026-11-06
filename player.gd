@@ -51,6 +51,8 @@ func _physics_process(delta: float) -> void:
 	if burning:
 		health -= delta * BURN_DAMAGE_PER_SECOND
 		health_label.text = "Health: " + str(snapped(health, 1))
+		
+	print(health)
 	if health <= 0:
 		get_tree().call_deferred("change_scene_to_file", "res://main.tscn")
 

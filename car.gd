@@ -14,6 +14,7 @@ extends VehicleBody3D
 @onready var crosshair: Label = $"/root/Main/CanvasLayer/Crosshair"
 @onready var vehicle_hud: Control = $"/root/Main/CanvasLayer/VehicleHUD"
 @onready var player_spawn_point: Node3D = $PlayerSpawnPoint
+@onready var smoke: GPUParticles3D = $Smoke
 
 
 var track_scene = preload("res://track.tscn")
@@ -22,7 +23,7 @@ var player_scene = preload("res://player.tscn")
 var old_left
 var old_right
 
-const BURN_DAMAGE_PER_SECOND = 50
+const BURN_DAMAGE_PER_SECOND = 10
 
 var score = 0
 var health = 100
@@ -30,6 +31,7 @@ var burning = false
 var controllable = false
 var hide_prompt = true
 var player_health
+var fade = create_tween()
 
 # Called when the node enters the scene tree for the first time.
 
@@ -45,6 +47,8 @@ func _process(delta: float) -> void:
 			get_tree().call_deferred("change_scene_to_file", "res://main.tscn")
 		steering = Input.get_axis("move_right", "move_left") * 0.5
 		engine_force = Input.get_axis("move_back", "move_forward") * 4100
+		
+		smoke.amount_ratio = 1 - health/100
 		
 		var speed = linear_velocity.slide(Vector3.UP).length() * 3.6
 		speed_label.text = "Speed: " + str(snapped(speed, 1)) + " kmph"
@@ -108,11 +112,12 @@ func enter(player):
 	controllable = true
 	chase_camera.current = true
 	score = player.score
-	player.health = player_health
+	player_health = player.health
 	health_label.text = "Health: " + str(snapped(health, 1))
 	crosshair.hide()
 	vehicle_hud.show()
-	audio_stream_player.play()
+	fade.kill()
+	audio_stream_player.volume_db = 0
 	player.queue_free()
 	
 func exit():
@@ -122,11 +127,14 @@ func exit():
 	player.global_position = player_spawn_point.global_position
 	controllable = false
 	player.score = score
-	player.score = player_health
+	player.health = player_health
 	health_label.text = "Health: " + str(snapped(player.health, 1))
 	crosshair.show()
 	vehicle_hud.hide()
-	audio_stream_player.stop()
+	fade = create_tween()
+	fade.tween_property(audio_stream_player, "volume_db", 0.2, 2)
+	fade.tween_property(audio_stream_player, "volume_db", -100, 2)
+#	get_tree().current_scene.add_child(player)
 	
 	
 func _on_proximity_body_entered(body: Node3D) -> void:

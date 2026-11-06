@@ -11,7 +11,7 @@ var explosion_scene = preload("res://explosion.tscn")
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	position += direction  * speed * delta
-	if global_position.distance_to(Vector3.ZERO) > 50:
+	if global_position.distance_to(Vector3.ZERO) > 500:
 		queue_free()
 
 
