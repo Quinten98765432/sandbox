@@ -6,10 +6,12 @@ const JUMP_VELOCITY = 4.5
 const MOUSE_SENSITIVITY = 0.002
 const BURN_DAMAGE_PER_SECOND = 50
 
-var score = 0
+var score = -20 #0
 var health = 100
 var burning = false
 var vehicle
+var target
+var keys = 0
 
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var spring_arm_3d: SpringArm3D = $CameraPivot/SpringArm3D
@@ -35,6 +37,8 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_E:
 		if vehicle:
 			vehicle.enter(self)
+		if target:
+			target.open(self)
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var bullet = bullet_scene.instantiate()
 		get_tree().current_scene.add_child(bullet)

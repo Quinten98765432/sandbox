@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://bqgmki4gn205y"]
+
+[ext_resource type="Script" uid="uid://4s0vt6w8poyi" path="res://hp_drop.gd" id="1_71588"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h3j13"]
+albedo_color = Color(0, 1, 0, 1)
+emission_enabled = true
+emission = Color(0, 1, 0, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_u2e7o"]
+material = SubResource("StandardMaterial3D_h3j13")
+size = Vector3(0.3, 0.1, 0.1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_h3j13"]
+radius = 0.17
+
+[sub_resource type="Animation" id="Animation_71588"]
+resource_name = "Move"
+length = 3.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.2831855, -1.5707964)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 0.1, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_xasgy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_uyfcy"]
+_data = {
+&"Move": SubResource("Animation_71588"),
+&"RESET": SubResource("Animation_xasgy")
+}
+
+[node name="Node3D" type="Node3D" unique_id=819057599]
+
+[node name="HP_Drop" type="Area3D" parent="." unique_id=1967118126]
+script = ExtResource("1_71588")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="HP_Drop" unique_id=761467313]
+mesh = SubResource("BoxMesh_u2e7o")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="HP_Drop" unique_id=1908470405]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_u2e7o")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HP_Drop" unique_id=1477073729]
+shape = SubResource("SphereShape3D_h3j13")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HP_Drop" unique_id=1780169289]
+libraries/ = SubResource("AnimationLibrary_uyfcy")
+autoplay = &"Move"
+
+[connection signal="body_entered" from="HP_Drop" to="HP_Drop" method="_on_body_entered"]

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c6olevsxvmhhb"]
+
+[ext_resource type="Script" uid="uid://cdw5p8q1rtqjj" path="res://chest.gd" id="1_8uwsg"]
+[ext_resource type="PackedScene" uid="uid://bwvpur6ithle6" path="res://Assets/Other/Chest.glb" id="1_twpm2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u2e7o"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_u2e7o"]
+radius = 2.0
+
+[node name="Chest" type="Area3D" unique_id=309523100]
+script = ExtResource("1_8uwsg")
+
+[node name="Chest2" parent="." unique_id=1376843893 instance=ExtResource("1_twpm2")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1517833331]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" unique_id=214540209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50215644, 0)
+shape = SubResource("BoxShape3D_u2e7o")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1111292035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1742222, 0)
+visible = false
+modulate = Color(1, 0, 0, 1)
+text = "LOCKED"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=381448790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("SphereShape3D_u2e7o")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+
+[editable path="Chest2"]

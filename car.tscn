@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dpyodjcgof3k7" path="res://Assets/Vehicle/AudiS4_body.glb" id="3_06lh1"]
 [ext_resource type="AudioStream" uid="uid://ia062o14w8cl" path="res://Assets/Vehicle/engine.wav" id="4_06lh1"]
 [ext_resource type="AudioStream" uid="uid://cbkyog14gutq3" path="res://Assets/Vehicle/skid.ogg" id="5_td361"]
+[ext_resource type="Texture2D" uid="uid://ba0seq0hep51c" path="res://icon.svg" id="6_72krn"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_k61xc"]
 size = Vector3(1.7, 0.6, 4.5)
@@ -162,6 +163,11 @@ draw_pass_1 = SubResource("SphereMesh_uhg3g")
 [node name="GPUParticlesCollisionBox3D" type="GPUParticlesCollisionBox3D" parent="Smoke" unique_id=1709004224]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2, 0.078445435, -0.19232178, -1.8702769)
 size = Vector3(1.730133, 1.6153564, 1.8461914)
+
+[node name="Decal" type="Decal" parent="." unique_id=933708246]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0.7338841, 1.5688794)
+size = Vector3(2, 0.5713501, 2)
+texture_albedo = ExtResource("6_72krn")
 
 [connection signal="body_entered" from="Proximity" to="." method="_on_proximity_body_entered"]
 [connection signal="body_exited" from="Proximity" to="." method="_on_proximity_body_exited"]
