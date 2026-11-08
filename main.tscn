@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://vf3e7sqy1tv6" path="res://Assets/Vehicle/speedometer-needle.png" id="2_cegan"]
 [ext_resource type="Texture2D" uid="uid://x0x86ku0gobi" path="res://Assets/Other/Grass_Normals.png" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bqgmki4gn205y" path="res://hp_drop.tscn" id="3_82xsv"]
-[ext_resource type="PackedScene" uid="uid://c6c7sw38lpwag" path="res://Assets/Other/Key.glb" id="3_getpj"]
 [ext_resource type="Texture2D" uid="uid://bmmlqq6ormed7" path="res://Assets/Other/Wood_Texture.jpg" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://c6olevsxvmhhb" path="res://chest.tscn" id="4_d13ii"]
 [ext_resource type="Script" uid="uid://qwf2rl4d6rq4" path="res://coin.gd" id="5_7mycd"]
@@ -120,12 +119,11 @@ data = PackedVector3Array(0.027999999, 0.083299994, 0.083299994, 0.1004, 0.10749
 
 [node name="Main" type="Node3D" unique_id=325104338]
 
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1998670627]
+transform = Transform3D(1, 0, 0, 0, 0.90523267, 0.42491624, 0, -0.42491624, 0.90523267, 0, 3, 0)
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=499214306]
 environment = SubResource("Environment_0xm2m")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1863098594]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
-shadow_enabled = true
 
 [node name="Ball" type="RigidBody3D" parent="." unique_id=2003639190 groups=["ball", "shootable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52465343, 3.4462795, -4.097463)
@@ -219,29 +217,6 @@ offset_right = 200.0
 offset_bottom = 200.0
 pivot_offset = Vector2(100, 100)
 texture = ExtResource("2_cegan")
-
-[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer" unique_id=1665914746]
-visible = false
-offset_left = 9.0
-offset_top = 26.0
-offset_right = 109.0
-offset_bottom = 126.0
-
-[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer" unique_id=1177657589]
-transparent_bg = true
-handle_input_locally = false
-size = Vector2i(100, 100)
-render_target_update_mode = 0
-
-[node name="Key" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=1976242135 instance=ExtResource("3_getpj")]
-transform = Transform3D(-0.9998171, 0.01913395, -1.5099579e-07, 0.019133952, 0.99981695, 0, 1.5096818e-07, -2.889146e-09, -0.99999994, -1000, 54.19776, 7.131242)
-
-[node name="Camera3D" type="Camera3D" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=246253370]
-transform = Transform3D(-1, 9.559129e-08, 8.742278e-08, 9.559129e-08, 1, 0, -8.742278e-08, 8.356856e-15, -1, -1000, 54.335793, 6.58464)
-fov = 45.0
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=1834960555]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1000, 54.335793, 9.490789)
 
 [node name="Lava" type="Area3D" parent="." unique_id=338443238]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.683538, 0, -10.640989)
@@ -501,6 +476,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.607461, 0.5999998, 3.180674
 
 [node name="Chest" parent="." unique_id=309523100 instance=ExtResource("4_d13ii")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.294827, 0.5, 2.3613658)
+
+[node name="Key2" parent="." unique_id=138723705 instance=ExtResource("22_ryguw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.092455, 0.6, 2.9796114)
+
+[node name="Chest2" parent="." unique_id=1762647334 instance=ExtResource("4_d13ii")]
+transform = Transform3D(-4.3711385e-08, 0, -0.9999999, 0, 1, 0, 0.9999999, 0, -4.3711385e-08, 13.723626, 0.5, -0.53545284)
 
 [connection signal="body_entered" from="Lava" to="Lava" method="_on_body_entered"]
 [connection signal="body_exited" from="Lava" to="Lava" method="_on_body_exited"]

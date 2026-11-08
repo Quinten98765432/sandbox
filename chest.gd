@@ -1,8 +1,9 @@
 extends Area3D
 
 @onready var animation_player: AnimationPlayer = $Chest2/AnimationPlayer
-@onready var sub_viewport_container: SubViewportContainer = $/root/Main/CanvasLayer/SubViewportContainer
 @onready var label_3d: Label3D = $Label3D
+@onready var gpu_particles_3d: GPUParticles3D = $GPUParticles3D
+@onready var score_label: Label = $"../CanvasLayer/ScoreLabel"
 
 var is_open
 
@@ -10,10 +11,11 @@ func open(body):
 	is_open = true
 	label_3d.hide()
 	body.keys -= 1
+	body.key_icons.pop_back().queue_free()
 	body.score += 10
+	score_label.text = "Score: " + str(body.score)
 	animation_player.play("open")
-	if body.keys <= 0:
-		sub_viewport_container.hide()
+	gpu_particles_3d.emitting = true
 
 
 func _on_body_entered(body: Node3D) -> void:

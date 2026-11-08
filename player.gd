@@ -12,6 +12,7 @@ var burning = false
 var vehicle
 var target
 var keys = 0
+var key_icons = []
 
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var spring_arm_3d: SpringArm3D = $CameraPivot/SpringArm3D
@@ -56,7 +57,6 @@ func _physics_process(delta: float) -> void:
 		health -= delta * BURN_DAMAGE_PER_SECOND
 		health_label.text = "Health: " + str(snapped(health, 1))
 		
-	print(health)
 	if health <= 0:
 		get_tree().call_deferred("change_scene_to_file", "res://main.tscn")
 
