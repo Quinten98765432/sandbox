@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://b65i5v6vq3fks"]
+
+[ext_resource type="Texture2D" uid="uid://c7vmd5wn6swq6" path="res://Assets/Other/Grass_Texture.jpg" id="1_nmjpi"]
+[ext_resource type="Texture2D" uid="uid://x0x86ku0gobi" path="res://Assets/Other/Grass_Normals.png" id="2_xdadj"]
+[ext_resource type="PackedScene" uid="uid://cwhlnd4dkb6pd" path="res://player.tscn" id="3_xdadj"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1y8me"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_n7ypv"]
+sky_material = SubResource("ProceduralSkyMaterial_1y8me")
+
+[sub_resource type="Environment" id="Environment_0s5r2"]
+background_mode = 2
+sky = SubResource("Sky_n7ypv")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7j8ne"]
+size = Vector3(500, 1, 500)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ig7tw"]
+albedo_color = Color(1, 0, 1, 1)
+albedo_texture = ExtResource("1_nmjpi")
+normal_enabled = true
+normal_scale = 8.2
+normal_texture = ExtResource("2_xdadj")
+uv1_scale = Vector3(500, 500, 500)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7dov7"]
+material = SubResource("StandardMaterial3D_ig7tw")
+size = Vector3(500, 1, 500)
+
+[node name="Level2" type="Node3D" unique_id=688207493]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1220049895]
+environment = SubResource("Environment_0s5r2")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=386830172]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1870180229]
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=113816397]
+shape = SubResource("BoxShape3D_7j8ne")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1608238477]
+mesh = SubResource("BoxMesh_7dov7")
+
+[node name="Player" parent="." unique_id=2091134990 instance=ExtResource("3_xdadj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7481575, 0.3132732, -3.4633656)

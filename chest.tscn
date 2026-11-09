@@ -34,7 +34,7 @@ script = ExtResource("1_8uwsg")
 [node name="Chest2" parent="." unique_id=1376843893 instance=ExtResource("1_twpm2")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 
-[node name="lid" parent="Chest2/chest" parent_id_path=PackedInt32Array(1376843893, 1768213198) index="0" unique_id=908174165]
+[node name="lid" parent="Chest2/chest" parent_id_path=PackedInt32Array(1376843893, 840400473) index="0" unique_id=1721673859]
 transform = Transform3D(1, 0, 0, 0, 1, 1.7439347e-16, 0, -1.7439347e-16, 1, -3.7252983e-09, 0.2, -0.2)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1517833331]

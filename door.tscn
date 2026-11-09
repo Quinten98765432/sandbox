@@ -1,0 +1,177 @@
+[gd_scene format=3 uid="uid://cm4w6rs3i86p2"]
+
+[ext_resource type="Script" uid="uid://bpt1cy4cewv3l" path="res://door.gd" id="1_v6xrn"]
+[ext_resource type="Texture2D" uid="uid://bmmlqq6ormed7" path="res://Assets/Other/Wood_Texture.jpg" id="2_v6xrn"]
+[ext_resource type="PackedScene" uid="uid://b6w8ln3ay4c26" path="res://Assets/Other/Lock.glb" id="3_0phs7"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_50cdl"]
+radius = 3.0096655
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0phs7"]
+albedo_color = Color(1, 0.3137255, 0, 1)
+albedo_texture = ExtResource("2_v6xrn")
+
+[sub_resource type="Animation" id="Animation_50cdl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DoorPivot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Proximity/Lock:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.42067385, 1, 0.146)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Proximity/Lock:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, -0.017854718)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Proximity/Lock/lock:transparency")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_y5njw"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("DoorPivot:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -2.0943952, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Proximity/Lock:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.42067385, 1, 0.146), Vector3(0.42067385, 0.04860781, 1.3430159)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Proximity/Lock:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, -0.017854718), Vector3(1.5707964, 0.017453292, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Proximity/Lock/lock:transparency")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4xadh"]
+_data = {
+&"RESET": SubResource("Animation_50cdl"),
+&"open": SubResource("Animation_y5njw")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0phs7"]
+size = Vector3(1.0772095, 2.1035767, 0.10546875)
+
+[node name="Door" type="Node3D" unique_id=275064197]
+script = ExtResource("1_v6xrn")
+
+[node name="Proximity" type="Area3D" parent="." unique_id=1300838999]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Proximity" unique_id=178139633]
+shape = SubResource("SphereShape3D_50cdl")
+
+[node name="Lock" parent="Proximity" unique_id=319133813 instance=ExtResource("3_0phs7")]
+transform = Transform3D(0.4999203, 0.008926885, 0, -0.008926885, 0.4999203, 0, 0, 0, 0.49999997, 0.42067385, 1, 0.146)
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1585689550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5136521, 0.105401695)
+visible = false
+modulate = Color(1, 0, 0, 1)
+text = "LOCKED"
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=447719203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0443386, 0)
+use_collision = true
+size = Vector3(1.2, 2.1, 0.2)
+material = SubResource("StandardMaterial3D_0phs7")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGBox3D" unique_id=1059538828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00982666, -0.050000012, 0)
+operation = 2
+size = Vector3(1.0196533, 2, 0.2)
+material = SubResource("StandardMaterial3D_0phs7")
+
+[node name="DoorPivot" type="Node3D" parent="." unique_id=407919448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.012970448, 0.1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="DoorPivot" unique_id=497417534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.9943386, -0.1)
+operation = 2
+use_collision = true
+size = Vector3(1, 2, 0.2)
+material = SubResource("StandardMaterial3D_0phs7")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1360756893]
+libraries/ = SubResource("AnimationLibrary_4xadh")
+
+[node name="Doorway" type="Area3D" parent="." unique_id=1974105226]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Doorway" unique_id=25146499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0054626465, 0.9859954, 0.011954784)
+shape = SubResource("BoxShape3D_0phs7")
+
+[connection signal="body_entered" from="Proximity" to="." method="_on_proximity_body_entered"]
+[connection signal="body_exited" from="Proximity" to="." method="_on_proximity_body_exited"]
+[connection signal="body_entered" from="Doorway" to="." method="_on_doorway_body_entered"]
+
+[editable path="Proximity/Lock"]

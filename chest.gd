@@ -24,7 +24,6 @@ func _on_body_entered(body: Node3D) -> void:
 			label_3d.modulate = Color.WHITE
 			label_3d.text = "E: OPEN"
 			body.target = self
-
 		else:
 			label_3d.modulate = Color.RED
 			label_3d.text = "LOCKED"
