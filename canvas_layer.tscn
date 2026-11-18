@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://p4ds0uysf6q4"]
+
+[ext_resource type="AudioStream" uid="uid://bfs8kv6lc4gdd" path="res://Assets/Other/CoinSound.ogg" id="1_v2lfg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_gx3pu"]
+font_color = Color(0, 0.23529412, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wleuh"]
+font_color = Color(1, 0, 0, 1)
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=303480002]
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=1804490036]
+offset_left = 28.0
+offset_top = 20.0
+offset_right = 148.0
+offset_bottom = 69.0
+text = "Score: 0
+"
+label_settings = SubResource("LabelSettings_gx3pu")
+metadata/_edit_use_anchors_ = true
+
+[node name="HealthLabel" type="Label" parent="." unique_id=1015409798]
+anchors_preset = -1
+anchor_left = 0.10300001
+anchor_top = 0.032
+anchor_right = 0.13800001
+anchor_bottom = 0.068
+offset_left = 0.34399414
+offset_top = 0.26399994
+offset_right = 0.023986816
+offset_bottom = -0.06400299
+text = "Health: 100"
+label_settings = SubResource("LabelSettings_wleuh")
+metadata/_edit_use_anchors_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=916645287]
+stream = ExtResource("1_v2lfg")

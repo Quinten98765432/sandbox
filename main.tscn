@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://bb11ovs3rq8is"]
 
 [ext_resource type="Texture2D" uid="uid://c7vmd5wn6swq6" path="res://Assets/Other/Grass_Texture.jpg" id="1_0xm2m"]
-[ext_resource type="Texture2D" uid="uid://banafgnh2f27s" path="res://Assets/Vehicle/speedometer.png" id="1_074og"]
-[ext_resource type="Texture2D" uid="uid://vf3e7sqy1tv6" path="res://Assets/Vehicle/speedometer-needle.png" id="2_cegan"]
 [ext_resource type="Texture2D" uid="uid://x0x86ku0gobi" path="res://Assets/Other/Grass_Normals.png" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bqgmki4gn205y" path="res://hp_drop.tscn" id="3_82xsv"]
 [ext_resource type="Texture2D" uid="uid://bmmlqq6ormed7" path="res://Assets/Other/Wood_Texture.jpg" id="3_h2yge"]
@@ -12,7 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://dx6vc4nteate3" path="res://plaftorm.tscn" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://fy2o7wvb7ya3" path="res://Assets/Other/Tree.glb" id="8_kek77"]
 [ext_resource type="Script" uid="uid://08f4hh7bkr7j" path="res://lava.gd" id="9_efxa6"]
-[ext_resource type="AudioStream" uid="uid://bfs8kv6lc4gdd" path="res://Assets/Other/CoinSound.ogg" id="9_kek77"]
 [ext_resource type="PackedScene" uid="uid://dl1s687qfc2cf" path="res://Assets/Other/MutantHipHopDancing.fbx" id="10_4c57u"]
 [ext_resource type="AudioStream" uid="uid://dr3vujafahglm" path="res://Assets/Other/BurningSound.mp3" id="10_dg77c"]
 [ext_resource type="PackedScene" uid="uid://ccrlly41gsbar" path="res://Assets/Other/Goal.glb" id="13_ycdy4"]
@@ -47,16 +44,6 @@ albedo_color = Color(1, 0, 0, 1)
 material = SubResource("StandardMaterial3D_h2yge")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_lquwl"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_7mycd"]
-font_color = Color(0, 0.23529412, 1, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_efxa6"]
-font_color = Color(1, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_2cqfq"]
-font_size = 32
-font_color = Color(0, 1, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4c57u"]
 albedo_color = Color(1, 0.45882353, 0, 1)
@@ -137,88 +124,6 @@ mesh = SubResource("SphereMesh_1bvp3")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Ball" unique_id=1440679258]
 shape = SubResource("SphereShape3D_lquwl")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1048614396]
-
-[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=1959256641]
-offset_left = 28.0
-offset_top = 20.0
-offset_right = 148.0
-offset_bottom = 69.0
-text = "Score: 0
-"
-label_settings = SubResource("LabelSettings_7mycd")
-
-[node name="HealthLabel" type="Label" parent="CanvasLayer" unique_id=555689192]
-anchors_preset = -1
-anchor_left = 0.10300001
-anchor_top = 0.032
-anchor_right = 0.13800001
-anchor_bottom = 0.068
-offset_left = 0.34399414
-offset_top = 0.26399994
-offset_right = 0.023986816
-offset_bottom = -0.06400299
-text = "Health: 100"
-label_settings = SubResource("LabelSettings_efxa6")
-
-[node name="Crosshair" type="Label" parent="CanvasLayer" unique_id=865964643]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -12.5
-offset_right = 20.0
-offset_bottom = 10.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "+"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="VehicleHUD" type="Control" parent="CanvasLayer" unique_id=62824291]
-visible = false
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="SpeedLabel" type="Label" parent="CanvasLayer/VehicleHUD" unique_id=170241524]
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 16.346
-anchor_bottom = 16.346
-offset_left = 22.0
-offset_top = -62.840027
-offset_right = 152.0
-offset_bottom = -17.840027
-grow_vertical = 0
-text = "Speed: 0"
-label_settings = SubResource("LabelSettings_2cqfq")
-
-[node name="Speedometer" type="TextureRect" parent="CanvasLayer/VehicleHUD" unique_id=2050957563]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 28.725002
-anchor_top = 16.121
-anchor_right = 28.725002
-anchor_bottom = 16.121
-offset_left = -218.00012
-offset_top = -165.84003
-offset_right = -18.000122
-offset_bottom = 34.159973
-grow_horizontal = 0
-grow_vertical = 0
-texture = ExtResource("1_074og")
-
-[node name="Needle" type="TextureRect" parent="CanvasLayer/VehicleHUD/Speedometer" unique_id=951202642]
-layout_mode = 0
-offset_right = 200.0
-offset_bottom = 200.0
-pivot_offset = Vector2(100, 100)
-texture = ExtResource("2_cegan")
-
 [node name="Lava" type="Area3D" parent="." unique_id=338443238]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.683538, 0, -10.640989)
 script = ExtResource("9_efxa6")
@@ -232,9 +137,6 @@ shape = SubResource("ConcavePolygonShape3D_dg77c")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Lava" unique_id=1542002093]
 stream = ExtResource("10_dg77c")
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=485842763]
-stream = ExtResource("9_kek77")
 
 [node name="Dancer" type="StaticBody3D" parent="." unique_id=1126137751 groups=["shootable"]]
 

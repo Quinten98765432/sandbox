@@ -6,6 +6,8 @@
 [ext_resource type="AudioStream" uid="uid://ia062o14w8cl" path="res://Assets/Vehicle/engine.wav" id="4_06lh1"]
 [ext_resource type="AudioStream" uid="uid://cbkyog14gutq3" path="res://Assets/Vehicle/skid.ogg" id="5_td361"]
 [ext_resource type="Texture2D" uid="uid://ba0seq0hep51c" path="res://icon.svg" id="6_72krn"]
+[ext_resource type="Texture2D" uid="uid://banafgnh2f27s" path="res://Assets/Vehicle/speedometer.png" id="7_mjudg"]
+[ext_resource type="Texture2D" uid="uid://vf3e7sqy1tv6" path="res://Assets/Vehicle/speedometer-needle.png" id="8_lpol0"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_k61xc"]
 size = Vector3(1.7, 0.6, 4.5)
@@ -54,6 +56,10 @@ albedo_color = Color(0.50980395, 0.10980392, 0.50980395, 0.19607843)
 
 [sub_resource type="SphereMesh" id="SphereMesh_uhg3g"]
 material = SubResource("StandardMaterial3D_u5era")
+
+[sub_resource type="LabelSettings" id="LabelSettings_u5era"]
+font_size = 32
+font_color = Color(0, 1, 0, 1)
 
 [node name="Car" type="VehicleBody3D" unique_id=1124407389 groups=["playable"]]
 mass = 1660.0
@@ -168,6 +174,50 @@ size = Vector3(1.730133, 1.6153564, 1.8461914)
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0.7338841, 1.5688794)
 size = Vector3(2, 0.5713501, 2)
 texture_albedo = ExtResource("6_72krn")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1669659154]
+
+[node name="VehicleHUD" type="Control" parent="CanvasLayer" unique_id=1358562728]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SpeedLabel" type="Label" parent="CanvasLayer/VehicleHUD" unique_id=1302198878]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 16.346
+anchor_bottom = 16.346
+offset_left = 22.0
+offset_top = -62.840027
+offset_right = 152.0
+offset_bottom = -17.840027
+grow_vertical = 0
+text = "Speed: 0"
+label_settings = SubResource("LabelSettings_u5era")
+
+[node name="Speedometer" type="TextureRect" parent="CanvasLayer/VehicleHUD" unique_id=804450624]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 28.725002
+anchor_top = 16.121
+anchor_right = 28.725002
+anchor_bottom = 16.121
+offset_left = -218.00012
+offset_top = -165.84003
+offset_right = -18.000122
+offset_bottom = 34.159973
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("7_mjudg")
+
+[node name="Needle" type="TextureRect" parent="CanvasLayer/VehicleHUD/Speedometer" unique_id=1007308797]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 200.0
+pivot_offset = Vector2(100, 100)
+texture = ExtResource("8_lpol0")
 
 [connection signal="body_entered" from="Proximity" to="." method="_on_proximity_body_entered"]
 [connection signal="body_exited" from="Proximity" to="." method="_on_proximity_body_exited"]

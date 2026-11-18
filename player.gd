@@ -6,19 +6,15 @@ const JUMP_VELOCITY = 4.5
 const MOUSE_SENSITIVITY = 0.002
 const BURN_DAMAGE_PER_SECOND = 50
 
-var score = -20 #0
 var health = 100
 var burning = false
 var vehicle
 var target
-var keys = 0
-var key_icons = []
 
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var spring_arm_3d: SpringArm3D = $CameraPivot/SpringArm3D
 @onready var player_mesh: Node3D = $PlayerMesh
 @onready var animation_player: AnimationPlayer = $PlayerMesh/YBot/AnimationPlayer
-@onready var health_label: Label = $"../CanvasLayer/HealthLabel"
 @onready var spawn_point: Node3D = $Spawn_Point
 @onready var camera_3d: Camera3D = $CameraPivot/SpringArm3D/Camera3D
 @onready var ray_cast_3d: RayCast3D = $CameraPivot/SpringArm3D/Camera3D/RayCast3D
@@ -39,7 +35,8 @@ func _input(event: InputEvent) -> void:
 		if vehicle:
 			vehicle.enter(self)
 		if target:
-			target.open(self)
+			target.open()
+			target = null
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var bullet = bullet_scene.instantiate()
 		get_tree().current_scene.add_child(bullet)
@@ -53,12 +50,13 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	if burning:
-		health -= delta * BURN_DAMAGE_PER_SECOND
-		health_label.text = "Health: " + str(snapped(health, 1))
 		
-	if health <= 0:
-		get_tree().call_deferred("change_scene_to_file", "res://main.tscn")
+	if burning:
+		GameState.health -= delta * BURN_DAMAGE_PER_SECOND
+		
+	if GameState.health <= 0:
+		GameState.health = 100
+		GameState.restart_level()
 
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
@@ -84,7 +82,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	if position.y < -20:
-		get_tree().call_deferred("change_scene_to_file", "res://main.tscn")
+		GameState.health = 100
+		GameState.restart_level()
 
 	for n in get_slide_collision_count():
 		var collision = get_slide_collision(n)

@@ -5,7 +5,6 @@ var direction = Vector3.ZERO
 var player
 
 @onready var agent: NavigationAgent3D = $NavigationAgent3D
-@onready var health_label: Label = $"/root/Main/CanvasLayer/HealthLabel"
 @onready var animation_player: AnimationPlayer = $Robot/AnimationPlayer
 @onready var bot: Node3D = $Robot
 
@@ -31,8 +30,7 @@ func _on_hitbox_body_entered(body: Node3D) -> void:
 		get_tree().current_scene.add_child(explosion)
 		explosion.global_position = global_position
 		explosion.scale *= 0.5
-		body.health -= 20
-		health_label.text = "Health: " + str(snapped(body.health, 1))
+		GameState.health -= 20
 
 
 func _on_proximity_body_entered(body: Node3D) -> void:

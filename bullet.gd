@@ -4,7 +4,6 @@ var speed = 10
 var direction = Vector3.ZERO
 
 var player
-@onready var score_label: Label = $/root/Main/CanvasLayer/ScoreLabel
 
 var explosion_scene = preload("res://explosion.tscn")
 
@@ -24,6 +23,5 @@ func _on_body_entered(body: Node3D) -> void:
 		explosion.scale *= 0.2
 	if body.is_in_group("shootable"):
 			body.queue_free()
-			player.score += 3
-			score_label.text = "Score: " + str(player.score)
+			GameState.score += 3
 			

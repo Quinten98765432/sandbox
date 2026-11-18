@@ -3,16 +3,14 @@ extends VehicleBody3D
 @onready var brakelights: MeshInstance3D = $AudiS4_body/Brakelights
 @onready var chase_camera: Camera3D = $ChaseCamera
 @onready var dash_camera: Camera3D = $DashCamera
-@onready var speed_label: Label = $"/root/Main/CanvasLayer/VehicleHUD/SpeedLabel"
-@onready var needle: TextureRect = $"/root/Main/CanvasLayer/VehicleHUD/Speedometer/Needle"
+@onready var speed_label: Label = $"CanvasLayer/VehicleHUD/SpeedLabel"
+@onready var needle: TextureRect = $"CanvasLayer/VehicleHUD/Speedometer/Needle"
 @onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 @onready var left_ray: RayCast3D = $LeftRay
 @onready var right_ray: RayCast3D = $RightRay
 @onready var skid_sound: AudioStreamPlayer = $SkidSound
-@onready var health_label: Label = $"/root/Main/CanvasLayer/HealthLabel"
 @onready var prompt: Label3D = $Prompt
-@onready var crosshair: Label = $"/root/Main/CanvasLayer/Crosshair"
-@onready var vehicle_hud: Control = $"/root/Main/CanvasLayer/VehicleHUD"
+@onready var vehicle_hud: Control = $"CanvasLayer/VehicleHUD"
 @onready var player_spawn_point: Node3D = $PlayerSpawnPoint
 @onready var smoke: GPUParticles3D = $Smoke
 
@@ -25,8 +23,6 @@ var old_right
 
 const BURN_DAMAGE_PER_SECOND = 10
 
-var score = 0
-var health = 100
 var burning = false
 var controllable = false
 var hide_prompt = true
@@ -41,14 +37,15 @@ var fade = create_tween()
 func _process(delta: float) -> void:
 	if controllable:
 		if burning:
-			health -= delta * BURN_DAMAGE_PER_SECOND
-			health_label.text = "Health: " + str(snapped(health, 1))
-		if health <= 0:
-			get_tree().call_deferred("change_scene_to_file", "res://main.tscn")
+			GameState.health -= delta * BURN_DAMAGE_PER_SECOND
+			
+		if GameState.health <= 0:
+			GameState.health = 100
+			GameState.restart_level()
 		steering = Input.get_axis("move_right", "move_left") * 0.5
 		engine_force = Input.get_axis("move_back", "move_forward") * 4100
 		
-		smoke.amount_ratio = 1 - health/100
+		smoke.amount_ratio = 1 - GameState.health/100
 		
 		var speed = linear_velocity.slide(Vector3.UP).length() * 3.6
 		speed_label.text = "Speed: " + str(snapped(speed, 1)) + " kmph"
@@ -94,7 +91,7 @@ func _process(delta: float) -> void:
 			brakelights.get_active_material(0).emission_energy_multiplier = 0
 
 		if position.y < -20:
-			get_tree().call_deferred("change_scene_to_file", "res://main.tscn")
+			GameState.restart_level()
 
 func _input(event: InputEvent) -> void:
 	if controllable:
@@ -111,10 +108,8 @@ func enter(player):
 	linear_damp = 0
 	controllable = true
 	chase_camera.current = true
-	score = player.score
-	player_health = player.health
-	health_label.text = "Health: " + str(snapped(health, 1))
-	crosshair.hide()
+	player_health = GameState.health
+	GameState.health = 100
 	vehicle_hud.show()
 	fade.kill()
 	audio_stream_player.volume_db = 0
@@ -126,10 +121,7 @@ func exit():
 	get_tree().current_scene.add_child(player)
 	player.global_position = player_spawn_point.global_position
 	controllable = false
-	player.score = score
-	player.health = player_health
-	health_label.text = "Health: " + str(snapped(player.health, 1))
-	crosshair.show()
+	GameState.health = player_health
 	vehicle_hud.hide()
 	fade = create_tween()
 	fade.tween_property(audio_stream_player, "volume_db", 0.2, 2)

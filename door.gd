@@ -7,16 +7,16 @@ var is_open
 
 
 
-func open(body):
+func open():
 	is_open = true
 	label_3d.hide()
-	body.keys -= 1
-	body.key_icons.pop_back().queue_free()
+	GameState.keys -= 1
+	GameState.key_icons.pop_back().queue_free()
 	animation_player.play("open")
 
 func _on_proximity_body_entered(body: Node3D) -> void:
 	if body.is_in_group("playable") and body is CharacterBody3D and not is_open:
-		if body.keys > 0:
+		if GameState.keys > 0:
 			label_3d.modulate = Color.WHITE
 			label_3d.text = "E: OPEN"
 			body.target = self
@@ -35,4 +35,4 @@ func _on_proximity_body_exited(body: Node3D) -> void:
 
 func _on_doorway_body_entered(body: Node3D) -> void:
 	if body.is_in_group("playable"):
-		get_tree().call_deferred("change_scene_to_file", "res://level_2.tscn")
+		GameState.next_level()
