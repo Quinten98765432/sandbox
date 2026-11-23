@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" uid="uid://fy2o7wvb7ya3" path="res://Assets/Other/Tree.glb" id="16_aocai"]
 [ext_resource type="PackedScene" uid="uid://bcar31411d8uf" path="res://bot.tscn" id="17_xwl8u"]
 [ext_resource type="PackedScene" uid="uid://cu2taasvicq6a" path="res://mine.tscn" id="18_3pas5"]
+[ext_resource type="PackedScene" uid="uid://cm4w6rs3i86p2" path="res://door.tscn" id="18_5kfcu"]
+[ext_resource type="PackedScene" uid="uid://c72tcxtp0r28l" path="res://key.tscn" id="19_i558w"]
 [ext_resource type="PackedScene" uid="uid://bd1w3auy2tejk" path="res://car.tscn" id="19_u1jey"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uv8er"]
@@ -701,6 +703,12 @@ shape = SubResource("ConcavePolygonShape3D_i558w")
 transform = Transform3D(0.9510566, 0, -0.30901715, 0, 1, 0, 0.30901715, 0, 0.9510566, 0.06186676, 0, 0.16594696)
 material_override = SubResource("StandardMaterial3D_cuxq2")
 mesh = SubResource("ArrayMesh_wvr33")
+
+[node name="Door" parent="." unique_id=275064197 instance=ExtResource("18_5kfcu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.548374, 0.5056615, 16.707808)
+
+[node name="Key" parent="." unique_id=550855349 instance=ExtResource("19_i558w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.867734, 0.6000005, 16.884518)
 
 [connection signal="body_entered" from="Lava" to="Lava" method="_on_body_entered"]
 [connection signal="body_exited" from="Lava" to="Lava" method="_on_body_exited"]

@@ -27,7 +27,7 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 32
 text = "New Game"
 
-[node name="NewGameButton2" type="Button" parent="." unique_id=754580781]
+[node name="ExitButton" type="Button" parent="." unique_id=754580781]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -58,3 +58,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 32
 text = " Continue  "
+
+[connection signal="pressed" from="NewGameButton" to="." method="_on_new_game_button_pressed"]
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="ContinueButton" to="." method="_on_continue_button_pressed"]

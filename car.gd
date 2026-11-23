@@ -96,7 +96,7 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if controllable:
 		if event is InputEventKey and event.pressed:
-			if event.keycode == KEY_ESCAPE:
+			if event.keycode == KEY_E:
 				exit()
 				
 			elif event.keycode == KEY_1:

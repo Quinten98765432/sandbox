@@ -22,6 +22,8 @@ var target
 var bullet_scene = preload("res://bullet.tscn")
 
 func _ready() -> void:
+	GlobalCanvasLayer.get_node("PauseMenu").hide()
+	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	camera_3d.current = true
 
@@ -29,11 +31,10 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		camera_pivot.rotation.y = camera_pivot.rotation.y - event.relative.x * MOUSE_SENSITIVITY
 		spring_arm_3d.rotation.x = clamp(spring_arm_3d.rotation.x - event.relative.y * MOUSE_SENSITIVITY, -0.7, 0.7)
-	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if event is InputEventKey and event.pressed and event.keycode == KEY_E:
 		if vehicle:
 			vehicle.enter(self)
+			get_viewport().set_input_as_handled()
 		if target:
 			target.open()
 			target = null

@@ -1,12 +1,17 @@
 [gd_scene format=3 uid="uid://p4ds0uysf6q4"]
 
 [ext_resource type="AudioStream" uid="uid://bfs8kv6lc4gdd" path="res://Assets/Other/CoinSound.ogg" id="1_v2lfg"]
+[ext_resource type="Script" uid="uid://cfhy3vl1xccdx" path="res://pause_menu.gd" id="2_tg4cr"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_gx3pu"]
 font_color = Color(0, 0.23529412, 1, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_wleuh"]
 font_color = Color(1, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_v2lfg"]
+line_spacing = 0.5
+font_size = 26
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=303480002]
 
@@ -36,3 +41,146 @@ metadata/_edit_use_anchors_ = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=916645287]
 stream = ExtResource("1_v2lfg")
+
+[node name="PauseMenu" type="ColorRect" parent="." unique_id=715534705]
+process_mode = 2
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -192.0
+offset_right = 128.0
+offset_bottom = 192.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.3137255)
+script = ExtResource("2_tg4cr")
+
+[node name="PausedLabel" type="Label" parent="PauseMenu" unique_id=1917395842]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -104.25
+offset_top = 5.0
+offset_right = 104.25
+offset_bottom = 81.0
+grow_horizontal = 2
+text = "Paused 
+(とき  よ  とまる)"
+label_settings = SubResource("LabelSettings_v2lfg")
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseMenu" unique_id=1348809424]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.0
+offset_top = -111.0
+offset_right = 86.0
+offset_bottom = -69.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+text = "Resume
+(とき が  うごきだす)"
+
+[node name="SaveButton" type="Button" parent="PauseMenu" unique_id=913369871]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.0
+offset_top = -65.0
+offset_right = 86.0
+offset_bottom = -23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+text = "Save
+(バイツァ  ダスト)"
+
+[node name="LoadButton" type="Button" parent="PauseMenu" unique_id=1661279437]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.0
+offset_top = -17.0
+offset_right = 86.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+text = "Load
+(ゼロ  に  もどす)
+"
+
+[node name="RestartButton" type="Button" parent="PauseMenu" unique_id=1248492898]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.0
+offset_top = 31.0
+offset_right = 86.0
+offset_bottom = 73.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+text = "Restart Level
+(せかい  お  いちじゅん  させる)"
+
+[node name="SkipButton" type="Button" parent="PauseMenu" unique_id=664831614]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.0
+offset_top = 79.0
+offset_right = 86.0
+offset_bottom = 121.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+text = "Skip Level
+(じかん  お  とばす)
+"
+
+[node name="QuitButton" type="Button" parent="PauseMenu" unique_id=28713788]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -74.0
+offset_top = 135.0
+offset_right = 86.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+text = "Save & Quit
+(ザ  ワールド  オーバーヘブン)
+"
+
+[connection signal="pressed" from="PauseMenu/ResumeButton" to="PauseMenu" method="_on_resume_button_pressed"]
+[connection signal="pressed" from="PauseMenu/SaveButton" to="PauseMenu" method="_on_save_button_pressed"]
+[connection signal="pressed" from="PauseMenu/LoadButton" to="PauseMenu" method="_on_load_button_pressed"]
+[connection signal="pressed" from="PauseMenu/RestartButton" to="PauseMenu" method="_on_restart_button_pressed"]
+[connection signal="pressed" from="PauseMenu/SkipButton" to="PauseMenu" method="_on_skip_button_pressed"]
+[connection signal="pressed" from="PauseMenu/QuitButton" to="PauseMenu" method="_on_quit_button_pressed"]

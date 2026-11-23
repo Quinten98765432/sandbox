@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://bth1hsdthobro"]
+
+[ext_resource type="Script" uid="uid://bmqecl2qwfo5i" path="res://endgame.gd" id="1_5nx2f"]
+[ext_resource type="PackedScene" uid="uid://dl1s687qfc2cf" path="res://Assets/Other/MutantHipHopDancing.fbx" id="2_hc20p"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fcnuw"]
+font_size = 50
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_rpc38"]
+radius = 0.45166016
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_rgw3f"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_iuxbb"]
+sky_material = SubResource("ProceduralSkyMaterial_rgw3f")
+
+[sub_resource type="Environment" id="Environment_80ipq"]
+background_mode = 2
+sky = SubResource("Sky_iuxbb")
+tonemap_mode = 2
+glow_enabled = true
+
+[node name="Endgame" type="Control" unique_id=1396550408]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5nx2f")
+
+[node name="Label" type="Label" parent="." unique_id=533523804]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -240.5
+offset_top = 52.0
+offset_right = 240.5
+offset_bottom = 121.0
+grow_horizontal = 2
+text = "Thanks For Playing!"
+label_settings = SubResource("LabelSettings_fcnuw")
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=672005497]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -186.5
+offset_top = 136.0
+offset_right = 294.5
+offset_bottom = 205.0
+grow_horizontal = 2
+text = "Final Score: 0"
+label_settings = SubResource("LabelSettings_fcnuw")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=938542075]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -198.0
+offset_top = -178.0
+offset_right = 314.0
+offset_bottom = 334.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=150122211]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(400, 400)
+render_target_update_mode = 4
+
+[node name="Dancer" type="StaticBody3D" parent="SubViewportContainer/SubViewport" unique_id=129398275 groups=["shootable"]]
+
+[node name="MutantHipHopDancing" parent="SubViewportContainer/SubViewport/Dancer" unique_id=675353109 instance=ExtResource("2_hc20p")]
+
+[node name="Skeleton3D" parent="SubViewportContainer/SubViewport/Dancer/MutantHipHopDancing" index="0" unique_id=1957006287]
+bones/0/position = Vector3(-0.007456496, 0.9165802, -0.11511542)
+bones/0/rotation = Quaternion(0.026601668, -0.14889985, 0.029786214, 0.9880456)
+bones/1/rotation = Quaternion(0.13708004, 0.04314778, -0.018518789, 0.9894466)
+bones/2/position = Vector3(2.1684043e-19, 0.13063335, -1.6653345e-16)
+bones/2/rotation = Quaternion(-0.037681274, 0.007601822, -0.022778327, 0.99900126)
+bones/3/position = Vector3(-1.496199e-17, 0.13020547, -2.4980018e-16)
+bones/3/rotation = Quaternion(0.041638523, 0.007096385, -0.023781005, 0.9988245)
+bones/4/rotation = Quaternion(0.02552471, 0.012750639, 0.013598926, 0.9995004)
+bones/5/position = Vector3(-1.0842022e-19, 0.08817322, 0.06102616)
+bones/5/rotation = Quaternion(0.0057973997, 0.08598616, -0.009243897, 0.99623656)
+bones/6/rotation = Quaternion(0, -3.0092655e-36, 0, 1)
+bones/7/rotation = Quaternion(0.49156377, 0.5125684, -0.45688218, 0.5356281)
+bones/8/position = Vector3(2.0383001e-17, 0.18035507, -2.220446e-16)
+bones/8/rotation = Quaternion(0.53968906, 0.08524641, 0.38329315, 0.7446846)
+bones/9/position = Vector3(3.7296555e-17, 0.26415098, -1.5543122e-15)
+bones/9/rotation = Quaternion(-2.3925415e-07, 3.5041106e-07, 0.62918854, 0.77725273)
+bones/10/position = Vector3(-4.510281e-17, 0.26753435, -6.661338e-16)
+bones/10/rotation = Quaternion(8.4703295e-22, -4.038968e-28, 0, 1)
+bones/11/rotation = Quaternion(0.5580646, -0.4458757, 0.43096355, 0.5513885)
+bones/12/position = Vector3(1.587272e-16, 0.17955057, 2.220446e-15)
+bones/12/rotation = Quaternion(0.45752585, -0.17729254, -0.35926276, 0.79383105)
+bones/13/position = Vector3(3.512815e-16, 0.26415098, 2.4424907e-15)
+bones/13/rotation = Quaternion(-1.431015e-07, -3.903192e-07, -0.5888432, 0.8082473)
+bones/14/position = Vector3(-3.4961617e-14, 0.26753435, -8.646417e-13)
+bones/14/rotation = Quaternion(-0.07350808, -0.326745, 0.14875053, 0.93043417)
+bones/15/rotation = Quaternion(0.04267725, -0.01765692, -0.21437737, 0.9756584)
+bones/16/position = Vector3(-2.0838286e-08, 0.075143814, 1.0458301e-13)
+bones/16/rotation = Quaternion(0.16754319, -1.6142141e-07, 0.004260107, 0.9858555)
+bones/17/position = Vector3(-2.9852648e-12, 0.07489388, 9.103829e-15)
+bones/17/rotation = Quaternion(0.08168318, -0.0006908592, 0.002020223, 0.9966561)
+bones/18/position = Vector3(-8.0649376e-13, 0.06769707, 7.993606e-15)
+bones/18/rotation = Quaternion(-9.62965e-35, -2.1684043e-19, 0, 1)
+bones/19/rotation = Quaternion(0.18176496, 0.6774088, -0.12141025, 0.7023804)
+bones/20/position = Vector3(-9.9031894e-14, 0.0704422, 1.7486013e-15)
+bones/20/rotation = Quaternion(-0.0042599486, -2.143221e-08, 0.16754316, 0.9858555)
+bones/21/position = Vector3(-5.9952043e-15, 0.07078903, 7.4940054e-16)
+bones/21/rotation = Quaternion(-0.0020768356, 7.565261e-09, 0.08168211, 0.99665636)
+bones/22/position = Vector3(-7.327472e-15, 0.070929565, 8.6042284e-16)
+bones/22/rotation = Quaternion(0, -1.0587912e-22, -6.4623462e-27, 1)
+bones/23/rotation = Quaternion(0.1433374, 0.011386067, -0.42269275, 0.8947937)
+bones/24/position = Vector3(2.7755576e-16, 0.10473003, 5.7731597e-15)
+bones/24/rotation = Quaternion(0.005003442, -0.0070129633, 0.08559486, 0.9962928)
+bones/25/position = Vector3(8.3266727e-16, 0.084987566, 3.7747583e-15)
+bones/25/rotation = Quaternion(-0.021185525, -0.010542696, -0.0032138082, 0.9997149)
+bones/26/position = Vector3(1.2212453e-15, 0.08025274, 7.327472e-15)
+bones/26/rotation = Quaternion(6.938894e-18, -6.938894e-18, -1.3877788e-17, 1)
+bones/27/rotation = Quaternion(0.13803932, 0.4277475, 0.8932925, 0.002397472)
+bones/28/position = Vector3(2.7755576e-17, 0.35949665, -6.938894e-17)
+bones/28/rotation = Quaternion(-0.6966714, 0.008762644, 0.019045394, 0.71708405)
+bones/29/position = Vector3(-8.326673e-17, 0.3440934, -2.4980018e-16)
+bones/29/rotation = Quaternion(0.40189603, -0.022227718, 0.10609898, 0.9092462)
+bones/30/position = Vector3(2.4980018e-16, 0.21288, -2.220446e-16)
+bones/30/rotation = Quaternion(0.41729346, 4.5823825e-08, 7.120536e-07, 0.90877175)
+bones/31/position = Vector3(0, 0.16883822, 4.8257076e-16)
+bones/31/rotation = Quaternion(1.2325952e-32, -5.293956e-23, -1.2325952e-32, 1)
+bones/32/rotation = Quaternion(-0.060627613, 0.1719718, 0.9831306, -0.014293947)
+bones/33/position = Vector3(8.326673e-17, 0.35949665, -2.7755576e-17)
+bones/33/rotation = Quaternion(-0.27337295, 0.087128565, 0.0061104624, 0.9579346)
+bones/34/position = Vector3(-3.6082248e-16, 0.3440934, -4.510281e-17)
+bones/34/rotation = Quaternion(0.4948272, -0.02578329, 0.047252554, 0.8673227)
+bones/35/position = Vector3(8.326673e-17, 0.21288, 0)
+bones/35/rotation = Quaternion(0.4121759, 2.663747e-08, 7.379227e-07, 0.9111044)
+bones/36/position = Vector3(-1.9428903e-16, 0.16883822, -2.309105e-16)
+bones/36/rotation = Quaternion(4.135903e-25, -5.293956e-23, 0, 1)
+
+[node name="MutantMesh" parent="SubViewportContainer/SubViewport/Dancer/MutantHipHopDancing/Skeleton3D" index="0" unique_id=1307700584]
+transform = Transform3D(0.03360874, 0, -0.99943507, 0, 1, 0, 0.99943507, 0, 0.03360874, 14.783919, 6.2711167, -0.046791077)
+
+[node name="AnimationPlayer" parent="SubViewportContainer/SubViewport/Dancer/MutantHipHopDancing" index="1" unique_id=1620643591]
+autoplay = &"mixamo_com"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Dancer" unique_id=900563164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.673985, 7.176055, -0.0655334)
+shape = SubResource("CapsuleShape3D_rpc38")
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=781129115]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.848812, 7.17659, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport" unique_id=1710373046]
+environment = SubResource("Environment_80ipq")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport" unique_id=1056108845]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="HomeButton" type="Button" parent="." unique_id=1121624135]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -91.0
+offset_top = -153.0
+offset_right = 91.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "Main Menu"
+
+[connection signal="pressed" from="HomeButton" to="." method="_on_button_pressed"]
+
+[editable path="SubViewportContainer/SubViewport/Dancer/MutantHipHopDancing"]

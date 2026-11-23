@@ -1,8 +1,10 @@
 extends Node
 
 var levels = [
+	"res://main_menu.tscn",
 	"res://main.tscn", 
 	"res://level_2.tscn", 
+	"res://endgame.tscn"
 ]
 
 var current_level = 0
@@ -12,6 +14,25 @@ var health = 100
 var keys = 0
 var key_icons = []
 
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and current_level not in [0, len(levels)-1]:
+		if get_tree().paused:
+			resume()
+		else:
+			pause()
+
+func pause():
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	GlobalCanvasLayer.get_node("PauseMenu").show()
+	get_tree().paused = true
+
+func resume():
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	GlobalCanvasLayer.get_node("PauseMenu").hide()
+	get_tree().paused = false
 
 func next_level():
 	current_level += 1
