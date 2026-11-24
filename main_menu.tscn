@@ -1,6 +1,92 @@
 [gd_scene format=3 uid="uid://rv5pthymxjba"]
 
 [ext_resource type="Script" uid="uid://bxntos6q7iibi" path="res://main_menu.gd" id="1_06t4h"]
+[ext_resource type="FontFile" uid="uid://b5weu0qeob0yi" path="res://Assets/Other/Lobster-Regular.ttf" id="1_7vrkn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_06t4h"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0.39993623, 0.47362018, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7vrkn"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0.8428001, 4.235506e-06, 0.6)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fu7sn"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(7.219613e-08, 0.3691324, 0, 0.6)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jix8l"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0.39993623, 0.47362018, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="Gradient" id="Gradient_fu7sn"]
+offsets = PackedFloat32Array(0.004878049, 0.25853658, 0.297561, 0.33170733, 0.39512196, 0.52682924, 0.77560973, 0.92195123, 1)
+colors = PackedColorArray(0.33325544, 7.508397e-05, 0.33325297, 1, 0, 0, 0, 1, 0.99964124, 0.8767605, 0.9903379, 1, 0.66049325, 0.00032584518, 0.66048867, 1, 0.4458329, 0.00021994548, 0.4458298, 1, 0, 0, 0, 1, 0, 0.65882355, 0, 1, 0.05882353, 0.33333334, 0.05882353, 1, 0, 0.23899674, 2.4065375e-08, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_h3j13"]
+gradient = SubResource("Gradient_fu7sn")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u2e7o"]
+texture = SubResource("GradientTexture2D_h3j13")
+
+[sub_resource type="Theme" id="Theme_h3j13"]
+default_font = ExtResource("1_7vrkn")
+Button/colors/font_color = Color(0.17148525, 0.7760306, 0.99999994, 1)
+Button/colors/font_hover_color = Color(0.59729856, 0, 0.06574216, 1)
+Button/colors/font_pressed_color = Color(0.6123001, 0, 0, 1)
+Button/styles/focus = SubResource("StyleBoxFlat_06t4h")
+Button/styles/hover = SubResource("StyleBoxFlat_7vrkn")
+Button/styles/normal = SubResource("StyleBoxFlat_fu7sn")
+Button/styles/pressed = SubResource("StyleBoxFlat_jix8l")
+Panel/styles/panel = SubResource("StyleBoxTexture_u2e7o")
+
+[sub_resource type="LabelSettings" id="LabelSettings_u2e7o"]
+font_size = 60
+font_color = Color(0.82978106, 0.00054349244, 0.82977545, 1)
 
 [node name="MainMenu" type="Control" unique_id=1310858091]
 layout_mode = 3
@@ -9,7 +95,22 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_h3j13")
 script = ExtResource("1_06t4h")
+
+[node name="Panel" type="Panel" parent="." unique_id=171906466]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -324.0
+offset_right = 576.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="NewGameButton" type="Button" parent="." unique_id=1343729253]
 layout_mode = 1
@@ -18,13 +119,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -46.5
-offset_top = -15.5
-offset_right = 46.5
-offset_bottom = 15.5
+offset_left = -112.0
+offset_top = -12.0
+offset_right = 112.0
+offset_bottom = 76.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 48
 text = "New Game"
 
 [node name="ExitButton" type="Button" parent="." unique_id=754580781]
@@ -34,13 +135,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -88.5
-offset_top = 38.5
-offset_right = 88.5
-offset_bottom = 91.5
+offset_left = -112.0
+offset_top = 108.0
+offset_right = 112.0
+offset_bottom = 199.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 66
 text = "Exit"
 
 [node name="ContinueButton" type="Button" parent="." unique_id=1689010683]
@@ -50,14 +151,31 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -74.5
-offset_top = -89.5
-offset_right = 74.5
-offset_bottom = -36.5
+offset_left = -112.0
+offset_top = -132.0
+offset_right = 112.0
+offset_bottom = -44.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 52
 text = " Continue  "
+
+[node name="TitleLabel" type="Label" parent="." unique_id=323713546]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -224.0
+offset_top = -252.0
+offset_right = 220.0
+offset_bottom = -169.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Godot Sandbox"
+label_settings = SubResource("LabelSettings_u2e7o")
+horizontal_alignment = 1
 
 [connection signal="pressed" from="NewGameButton" to="." method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]

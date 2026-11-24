@@ -14,6 +14,7 @@ line_spacing = 0.5
 font_size = 26
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=303480002]
+layer = 2
 
 [node name="ScoreLabel" type="Label" parent="." unique_id=1804490036]
 offset_left = 28.0

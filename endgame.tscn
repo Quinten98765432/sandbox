@@ -81,7 +81,7 @@ render_target_update_mode = 4
 
 [node name="MutantHipHopDancing" parent="SubViewportContainer/SubViewport/Dancer" unique_id=675353109 instance=ExtResource("2_hc20p")]
 
-[node name="Skeleton3D" parent="SubViewportContainer/SubViewport/Dancer/MutantHipHopDancing" index="0" unique_id=1957006287]
+[node name="Skeleton3D" parent="SubViewportContainer/SubViewport/Dancer/MutantHipHopDancing" index="0" unique_id=729663201]
 bones/0/position = Vector3(-0.007456496, 0.9165802, -0.11511542)
 bones/0/rotation = Quaternion(0.026601668, -0.14889985, 0.029786214, 0.9880456)
 bones/1/rotation = Quaternion(0.13708004, 0.04314778, -0.018518789, 0.9894466)
@@ -147,10 +147,10 @@ bones/35/rotation = Quaternion(0.4121759, 2.663747e-08, 7.379227e-07, 0.9111044)
 bones/36/position = Vector3(-1.9428903e-16, 0.16883822, -2.309105e-16)
 bones/36/rotation = Quaternion(4.135903e-25, -5.293956e-23, 0, 1)
 
-[node name="MutantMesh" parent="SubViewportContainer/SubViewport/Dancer/MutantHipHopDancing/Skeleton3D" index="0" unique_id=1307700584]
+[node name="MutantMesh" parent="SubViewportContainer/SubViewport/Dancer/MutantHipHopDancing/Skeleton3D" index="0" unique_id=64138493]
 transform = Transform3D(0.03360874, 0, -0.99943507, 0, 1, 0, 0.99943507, 0, 0.03360874, 14.783919, 6.2711167, -0.046791077)
 
-[node name="AnimationPlayer" parent="SubViewportContainer/SubViewport/Dancer/MutantHipHopDancing" index="1" unique_id=1620643591]
+[node name="AnimationPlayer" parent="SubViewportContainer/SubViewport/Dancer/MutantHipHopDancing" index="1" unique_id=1477395843]
 autoplay = &"mixamo_com"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Dancer" unique_id=900563164]
@@ -183,6 +183,6 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 32
 text = "Main Menu"
 
-[connection signal="pressed" from="HomeButton" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="HomeButton" to="." method="_on_home_button_pressed"]
 
 [editable path="SubViewportContainer/SubViewport/Dancer/MutantHipHopDancing"]

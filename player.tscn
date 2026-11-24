@@ -47,7 +47,7 @@ mesh = SubResource("BoxMesh_i3pqv")
 [node name="YBot" parent="PlayerMesh" unique_id=577428621 instance=ExtResource("2_onrkg")]
 transform = Transform3D(-0.9659258, 0, 0.25881913, 0, 1, 0, -0.25881913, 0, -0.9659258, 0, -1.1766816, 0)
 
-[node name="Skeleton3D" parent="PlayerMesh/YBot/Character" parent_id_path=PackedInt32Array(577428621, 897815598) index="0" unique_id=1202937652]
+[node name="Skeleton3D" parent="PlayerMesh/YBot/Character" parent_id_path=PackedInt32Array(577428621, 11180892) index="0" unique_id=1581897554]
 bones/0/position = Vector3(-3.3016568e-05, 5.1621348e-05, -99.79187)
 bones/0/rotation = Quaternion(-0.7071068, 2.9790684e-05, 3.226998e-05, 0.7071068)
 bones/1/rotation = Quaternion(-0.060730223, 2.2983635e-08, 5.8700098e-06, 0.9981542)
@@ -148,12 +148,12 @@ bones/61/rotation = Quaternion(-0.018147068, -0.0001824358, 0.005920162, 0.99981
 bones/62/rotation = Quaternion(0.54056317, -0.014366261, -0.024951698, 0.84081066)
 bones/63/rotation = Quaternion(0.22770873, 0.0321196, 0.015257895, 0.9730798)
 
-[node name="AnimationPlayer" parent="PlayerMesh/YBot" index="1" unique_id=576908239]
+[node name="AnimationPlayer" parent="PlayerMesh/YBot" index="1" unique_id=1448317440]
 playback_default_blend_time = 0.3
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1943019610]
 
-[node name="Crosshair" type="Label" parent="CanvasLayer" unique_id=783562594]
+[node name="Crosshair" type="Label" parent="CanvasLayer" unique_id=783562594 groups=["crosshair"]]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5

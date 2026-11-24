@@ -8,7 +8,6 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	score_label.text = "Final Score: " + str(GameState.score)
 
-
-func _on_button_pressed() -> void:
+func _on_home_button_pressed() -> void:
 	GameState.current_level = 0
 	GameState.restart_level()

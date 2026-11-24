@@ -28,11 +28,15 @@ func pause():
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	GlobalCanvasLayer.get_node("PauseMenu").show()
 	get_tree().paused = true
+	for node in get_tree().get_nodes_in_group("crosshair"):
+		node.hide()
 
 func resume():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	GlobalCanvasLayer.get_node("PauseMenu").hide()
 	get_tree().paused = false
+	for node in get_tree().get_nodes_in_group("crosshair"):
+		node.show()
 
 func next_level():
 	current_level += 1
