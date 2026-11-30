@@ -14,6 +14,8 @@ var health = 100
 var keys = 0
 var key_icons = []
 
+var multiplayer_id: int
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 

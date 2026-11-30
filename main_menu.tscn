@@ -62,8 +62,8 @@ corner_radius_bottom_left = 3
 corner_detail = 5
 
 [sub_resource type="Gradient" id="Gradient_fu7sn"]
-offsets = PackedFloat32Array(0.004878049, 0.25853658, 0.297561, 0.33170733, 0.39512196, 0.52682924, 0.77560973, 0.92195123, 1)
-colors = PackedColorArray(0.33325544, 7.508397e-05, 0.33325297, 1, 0, 0, 0, 1, 0.99964124, 0.8767605, 0.9903379, 1, 0.66049325, 0.00032584518, 0.66048867, 1, 0.4458329, 0.00021994548, 0.4458298, 1, 0, 0, 0, 1, 0, 0.65882355, 0, 1, 0.05882353, 0.33333334, 0.05882353, 1, 0, 0.23899674, 2.4065375e-08, 1)
+offsets = PackedFloat32Array(0.004878049, 1)
+colors = PackedColorArray(0.84826124, 0.0005708307, 0.8482549, 1, 0, 0.66749895, 3.080368e-06, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_h3j13"]
 gradient = SubResource("Gradient_fu7sn")
@@ -177,6 +177,21 @@ text = "Godot Sandbox"
 label_settings = SubResource("LabelSettings_u2e7o")
 horizontal_alignment = 1
 
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1873383604]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Server" type="Button" parent="VBoxContainer" unique_id=237791274]
+layout_mode = 2
+text = "SERVER"
+
+[node name="Client" type="Button" parent="VBoxContainer" unique_id=102476308]
+layout_mode = 2
+text = "CLIENT"
+
 [connection signal="pressed" from="NewGameButton" to="." method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]
 [connection signal="pressed" from="ContinueButton" to="." method="_on_continue_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Server" to="." method="_on_server_pressed"]
+[connection signal="pressed" from="VBoxContainer/Client" to="." method="_on_client_pressed"]

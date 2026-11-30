@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://cu2taasvicq6a" path="res://mine.tscn" id="15_vivmo"]
 [ext_resource type="PackedScene" uid="uid://bd1w3auy2tejk" path="res://car.tscn" id="17_yaehf"]
 [ext_resource type="PackedScene" uid="uid://cwhlnd4dkb6pd" path="res://player.tscn" id="19_cegan"]
+[ext_resource type="Script" uid="uid://c6fqhmvs8um5v" path="res://multiplayer_spawner.gd" id="22_d13ii"]
 [ext_resource type="PackedScene" uid="uid://c72tcxtp0r28l" path="res://key.tscn" id="22_ryguw"]
 [ext_resource type="PackedScene" uid="uid://cm4w6rs3i86p2" path="res://door.tscn" id="23_d13ii"]
 
@@ -142,7 +143,7 @@ stream = ExtResource("10_dg77c")
 
 [node name="MutantHipHopDancing" parent="Dancer" unique_id=354379035 instance=ExtResource("10_4c57u")]
 
-[node name="Skeleton3D" parent="Dancer/MutantHipHopDancing" index="0" unique_id=1957006287]
+[node name="Skeleton3D" parent="Dancer/MutantHipHopDancing" index="0" unique_id=330126854]
 bones/0/position = Vector3(0.018191166, 0.90187746, -0.02915904)
 bones/0/rotation = Quaternion(-0.020398913, -0.04671403, -0.009311589, 0.9986567)
 bones/1/rotation = Quaternion(0.09911169, 0.028825069, -0.020092381, 0.9944558)
@@ -208,10 +209,10 @@ bones/35/rotation = Quaternion(0.3992925, 6.154577e-08, 6.1693186e-07, 0.9168237
 bones/36/position = Vector3(-1.9428903e-16, 0.16883822, -2.309105e-16)
 bones/36/rotation = Quaternion(4.135903e-25, -5.293956e-23, 0, 1)
 
-[node name="MutantMesh" parent="Dancer/MutantHipHopDancing/Skeleton3D" index="0" unique_id=1307700584]
+[node name="MutantMesh" parent="Dancer/MutantHipHopDancing/Skeleton3D" index="0" unique_id=515811750]
 transform = Transform3D(0.03360874, 0, -0.99943507, 0, 1, 0, 0.99943507, 0, 0.03360874, 14.783919, 6.2711167, -0.046791077)
 
-[node name="AnimationPlayer" parent="Dancer/MutantHipHopDancing" index="1" unique_id=1620643591]
+[node name="AnimationPlayer" parent="Dancer/MutantHipHopDancing" index="1" unique_id=1189804754]
 autoplay = &"mixamo_com"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Dancer" unique_id=365048046]
@@ -372,7 +373,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.817207, 1.3316472, -15.70
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.79473305, 1.23625, 17.798256)
 
 [node name="Player" parent="." unique_id=2091134990 instance=ExtResource("19_cegan")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7481575, 0.6583135, 17.290457)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7481575, -0.1428926, 17.290457)
 
 [node name="Chest" parent="." unique_id=309523100 instance=ExtResource("4_d13ii")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.294827, 0.5, 2.3613658)
@@ -393,6 +394,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.092455, 0.6, 2.9796114)
 
 [node name="Key3" parent="Keys" unique_id=1049456878 instance=ExtResource("22_ryguw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.04119, 0.5999998, 13.653537)
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=123638315]
+_spawnable_scenes = PackedStringArray("uid://cwhlnd4dkb6pd")
+spawn_path = NodePath("..")
+script = ExtResource("22_d13ii")
 
 [connection signal="body_entered" from="Lava" to="Lava" method="_on_body_entered"]
 [connection signal="body_exited" from="Lava" to="Lava" method="_on_body_exited"]

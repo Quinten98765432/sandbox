@@ -11,6 +11,15 @@ var burning = false
 var vehicle
 var target
 
+@export var color: Color:
+	set(value):
+		color = value
+		var material = alpha_surface.mesh.surface_get_material(0)
+		var new_material = material.duplicate()
+		new_material.albedo_color = color
+		alpha_surface.set_surface_override_material(0, new_material)
+		
+
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var spring_arm_3d: SpringArm3D = $CameraPivot/SpringArm3D
 @onready var player_mesh: Node3D = $PlayerMesh
@@ -18,14 +27,21 @@ var target
 @onready var spawn_point: Node3D = $Spawn_Point
 @onready var camera_3d: Camera3D = $CameraPivot/SpringArm3D/Camera3D
 @onready var ray_cast_3d: RayCast3D = $CameraPivot/SpringArm3D/Camera3D/RayCast3D
+@onready var alpha_surface: MeshInstance3D = $PlayerMesh/YBot/Character/Skeleton3D/Alpha_Surface
 
 var bullet_scene = preload("res://bullet.tscn")
+
+func _enter_tree() -> void:
+	if name == "Player": 
+		return
+	set_multiplayer_authority(name.to_int())
 
 func _ready() -> void:
 	GlobalCanvasLayer.get_node("PauseMenu").hide()
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	camera_3d.current = true
+	set_color()
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -48,7 +64,14 @@ func _input(event: InputEvent) -> void:
 		bullet.player = self
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
+	if is_multiplayer_authority():
+		camera_3d.current = true
+	else:
+		camera_3d.current = false
+		
+			
+	if !is_multiplayer_authority(): return
+	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		
@@ -92,6 +115,10 @@ func _physics_process(delta: float) -> void:
 		if body is RigidBody3D:
 			var push_direction = -collision.get_normal()
 			body.apply_central_impulse(push_direction)
+
+
+func set_color():
+	color = Color(randf(),randf(),randf())
 
 
 func _on_area_3d_body_entered(_body: Node3D) -> void:

@@ -61,6 +61,14 @@ material = SubResource("StandardMaterial3D_u5era")
 font_size = 32
 font_color = Color(0, 1, 0, 1)
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_mjudg"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
 [node name="Car" type="VehicleBody3D" unique_id=1124407389 groups=["playable"]]
 mass = 1660.0
 script = ExtResource("1_7822p")
@@ -218,6 +226,9 @@ offset_right = 200.0
 offset_bottom = 200.0
 pivot_offset = Vector2(100, 100)
 texture = ExtResource("8_lpol0")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1106989706]
+replication_config = SubResource("SceneReplicationConfig_mjudg")
 
 [connection signal="body_entered" from="Proximity" to="." method="_on_proximity_body_entered"]
 [connection signal="body_exited" from="Proximity" to="." method="_on_proximity_body_exited"]
